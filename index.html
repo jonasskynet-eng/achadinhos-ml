@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Achadinhos do Jonas — Mercado Livre</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e14;
+      --card: #131823;
+      --borda: #1f2a3c;
+      --ciano: #00d2eb;
+      --ouro: #eab638;
+      --verde: #22c55e;
+      --texto: #f4f7fb;
+      --suave: #a6b2c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131c2e 0%, var(--bg) 55%);
+      color: var(--texto);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .topo-cabecalho {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .selo-topo {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 210, 235, 0.45);
+      background: rgba(0, 210, 235, 0.1);
+      color: var(--ciano);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+    }
+    .subtitulo {
+      margin: 0;
+      color: var(--suave);
+      font-size: 1rem;
+    }
+    .topo-link-geral {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-link-geral, .btn-whatsapp-vip {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: filter 0.15s ease;
+    }
+    .btn-link-geral {
+      background: rgba(0, 210, 235, 0.14);
+      color: var(--ciano);
+      border: 1px solid var(--ciano);
+    }
+    .btn-whatsapp-vip {
+      background: var(--verde);
+      color: #052e16;
+      border: 1px solid #4ade80;
+    }
+    .btn-link-geral:hover, .btn-whatsapp-vip:hover {
+      filter: brightness(1.08);
+    }
+    .pilulas-rapidas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 14px 0 10px;
+    }
+    .pilula {
+      background: var(--card);
+      color: var(--suave);
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pilula.ativa {
+      background: var(--ouro);
+      color: #0b0e14;
+      border-color: var(--ouro);
+    }
+    .filtros {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+    @media (max-width: 640px) {
+      .filtros { grid-template-columns: 1fr; }
+    }
+    input, select {
+      background: var(--card);
+      color: var(--texto);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--ciano);
+    }
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card-item {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card-abaixo-dobra {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 440px;
+    }
+    .card-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--ciano);
+    }
+    .card-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-num {
+      background: var(--ouro);
+      color: #0b0e14;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .badge-cat {
+      color: var(--ciano);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: right;
+    }
+    .card-foto-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d121c;
+      border: 1px solid var(--borda);
+    }
+    .card-foto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.03rem;
+      line-height: 1.35;
+    }
+    .card-dif {
+      margin: 0;
+      color: var(--suave);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .card-preco-linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      border-top: 1px solid var(--borda);
+      padding-top: 10px;
+    }
+    .preco-faixa {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .selo-verificado {
+      color: #5eead4;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .btn-comprar {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--ouro);
+      color: #000000;
+      font-weight: 800;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      transition: filter 0.15s ease;
+    }
+    .btn-comprar:hover {
+      filter: brightness(1.08);
+    }
+    .vazio {
+      text-align: center;
+      color: var(--suave);
+      padding: 36px 16px;
+      display: none;
+    }
+    .barra-previa-admin {
+      display: none;
+      background: #1a2234;
+      border-bottom: 1px solid var(--ouro);
+      color: #fde68a;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .barra-previa-admin a {
+      color: #0b0e14;
+      background: var(--ouro);
+      padding: 4px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--suave);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="barraPreviaAdmin" class="barra-previa-admin">
+    ⚙️ Você está na Prévia da Vitrine do Cliente! Para editar links ou gerar vídeos:
+    <a href="/">Abrir Painel de Edição</a>
+  </div>
+  <main class="container">
+    <header class="topo-cabecalho">
+      <span class="selo-topo">OFERTAS NUMERADAS • COMPRA 100% SEGURA</span>
+      <h1>Achadinhos do Jonas — Mercado Livre</h1>
+      <p class="subtitulo">Digite o número do vídeo ou busque sua oferta verificada abaixo.</p>
+      <div class="topo-link-geral"><a class="btn-link-geral" href="https://www.mercadolivre.com.br/social/detonadormendona" target="_blank" rel="noopener noreferrer">⭐ VER MINHA LISTA COMPLETA DE OFERTAS ↗</a></div>
+    </header>
+
+    <div class="pilulas-rapidas" role="group" aria-label="Atalhos de vitrine">
+      <button type="button" class="pilula ativa" data-modo="todos">Todos (28)</button>
+      <button type="button" class="pilula" data-modo="turbo">🔥 Perfumes, Treino &amp; Beleza</button>
+      <button type="button" class="pilula" data-modo="video">🎬 Vistos nos Vídeos</button>
+    </div>
+
+    <section class="filtros" aria-label="Filtros da vitrine">
+      <input id="campoBusca" type="search" placeholder="Digite o número do vídeo (ex: 01, 24) ou nome do produto..." aria-label="Buscar por número ou produto" />
+      <select id="filtroCat" aria-label="Filtrar por categoria">
+        <option value="todas">Todas as categorias</option><option value="Acessórios para Veículos">Acessórios para Veículos</option><option value="Beleza e Cuidado Pessoal">Beleza e Cuidado Pessoal</option><option value="Calçados, Roupas e Bolsas">Calçados, Roupas e Bolsas</option><option value="Casa, Móveis e Decoração">Casa, Móveis e Decoração</option><option value="Eletrônicos e Áudio">Eletrônicos e Áudio</option><option value="Esportes e Suplementos">Esportes e Suplementos</option><option value="Ferramentas e Construção">Ferramentas e Construção</option><option value="Pet Shop">Pet Shop</option>
+      </select>
+    </section>
+
+    <section class="grade" id="gradeProdutos">
+      
+            <article class="card-item" data-num="01" data-titulo="parafusadeira e furadeira de impacto inova cases scr-12948 12v bivolt" data-cat="Ferramentas e Construção" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#01</span>
+                <span class="badge-cat">Ferramentas e Construção</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_01.jpg" width="400" height="400" alt="Parafusadeira e Furadeira de Impacto Inova Cases SCR-12948 12V Bivolt" fetchpriority="high" /></div>
+              <h2>Parafusadeira e Furadeira de Impacto Inova Cases SCR-12948 12V Bivolt</h2>
+              <p class="card-dif">Acompanha maleta rígida completa com 27 peças e 2 baterias de lítio de base plana.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 97,74</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1zfWsQp" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item" data-num="02" data-titulo="mini processador elétrico de alimentos usb 250ml com 3 lâminas inox" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#02</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_02.jpg" width="400" height="400" alt="Mini Processador Elétrico de Alimentos USB 250ml com 3 Lâminas Inox"  /></div>
+              <h2>Mini Processador Elétrico de Alimentos USB 250ml com 3 Lâminas Inox</h2>
+              <p class="card-dif">Copo de 250ml com 3 lâminas de aço inox afiadas, acionamento por botão de toque e bateria USB de longa duração.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 34,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/25WW43G" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item" data-num="03" data-titulo="mini selador térmico portátil de embalagens plásticas 2 em 1 usb" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#03</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_03.jpg" width="400" height="400" alt="Mini Selador Térmico Portátil de Embalagens Plásticas 2 em 1 USB"  /></div>
+              <h2>Mini Selador Térmico Portátil de Embalagens Plásticas 2 em 1 USB</h2>
+              <p class="card-dif">Função 2 em 1: sela com calor instantâneo e possui lâmina retrátil para corte, além de ímã de geladeira na base.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 29,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2PGXDMB" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item" data-num="04" data-titulo="mop giratório com balde centrifugador e 2 refis de microfibra" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#04</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_04.jpg" width="400" height="400" alt="Mop Giratório com Balde Centrifugador e 2 Refis de Microfibra"  /></div>
+              <h2>Mop Giratório com Balde Centrifugador e 2 Refis de Microfibra</h2>
+              <p class="card-dif">Balde reforçado com cesto centrifugador de alta rotação, cabo telescópico em inox e 2 refis laváveis.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 59,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2g25YNP" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item" data-num="05" data-titulo="bomba elétrica recarregável usb para galão de água 20l" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#05</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_05.jpg" width="400" height="400" alt="Bomba Elétrica Recarregável USB para Galão de Água 20L"  /></div>
+              <h2>Bomba Elétrica Recarregável USB para Galão de Água 20L</h2>
+              <p class="card-dif">Encaixe universal (galões de 10L e 20L), bico em aço inox 304, mangueira de silicone de grau alimentício e carga USB.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 27,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2SgKeeC" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item" data-num="06" data-titulo="lâmpada barra de led com sensor de movimento magnética recarregável usb" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#06</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_06.jpg" width="400" height="400" alt="Lâmpada Barra de LED com Sensor de Movimento Magnética Recarregável USB"  /></div>
+              <h2>Lâmpada Barra de LED com Sensor de Movimento Magnética Recarregável USB</h2>
+              <p class="card-dif">Fixação magnética adesiva sem furos, acendimento automático ao detectar presença e desligamento após 20s.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 28,50</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1iK3a4o" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="07" data-titulo="dispensador automático de saboneteira e detergente com sensor de espuma" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#07</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_07.jpg" width="400" height="400" alt="Dispensador Automático de Saboneteira e Detergente com Sensor de Espuma" loading="lazy" /></div>
+              <h2>Dispensador Automático de Saboneteira e Detergente com Sensor de Espuma</h2>
+              <p class="card-dif">Sensor infravermelho de aproximação rápida (0.25s), transforma sabonete comum em espuma densa e economiza até 50% de produto.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 44,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/13zzzXC" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="08" data-titulo="afiador e amolador de facas manual 3 estágios com base emborrachada" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#08</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_08.jpg" width="400" height="400" alt="Afiador e Amolador de Facas Manual 3 Estágios com Base Emborrachada" loading="lazy" /></div>
+              <h2>Afiador e Amolador de Facas Manual 3 Estágios com Base Emborrachada</h2>
+              <p class="card-dif">3 estágios profissionais: desbaste em tungstênio, afiação fina em diamante e polimento em cerâmica.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 24,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/231PtHH" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="09" data-titulo="fone de ouvido bluetooth sem fio tws com case e display digital de bateria" data-cat="Eletrônicos e Áudio" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#09</span>
+                <span class="badge-cat">Eletrônicos e Áudio</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_09.jpg" width="400" height="400" alt="Fone de Ouvido Bluetooth Sem Fio TWS com Case e Display Digital de Bateria" loading="lazy" /></div>
+              <h2>Fone de Ouvido Bluetooth Sem Fio TWS com Case e Display Digital de Bateria</h2>
+              <p class="card-dif">Display de LED com percentual exato de carga de cada lado, Bluetooth 5.3 com pareamento automático e microfone para chamadas.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 38,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1W6XhTB" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="10" data-titulo="aspirador de pó portátil sem fio automotivo e doméstico recarregável usb" data-cat="Acessórios para Veículos" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#10</span>
+                <span class="badge-cat">Acessórios para Veículos</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_10.jpg" width="400" height="400" alt="Aspirador de Pó Portátil Sem Fio Automotivo e Doméstico Recarregável USB" loading="lazy" /></div>
+              <h2>Aspirador de Pó Portátil Sem Fio Automotivo e Doméstico Recarregável USB</h2>
+              <p class="card-dif">Motor de sucção de alta potência, bico fino para cantos, escova para estofados e filtro HEPA lavável e reutilizável.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 49,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2aXJD5M" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="11" data-titulo="rolo removedor tira-pelos reutilizável com depósito autolimpante para sofá e roupas" data-cat="Pet Shop" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#11</span>
+                <span class="badge-cat">Pet Shop</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_11.jpg" width="400" height="400" alt="Rolo Removedor Tira-Pelos Reutilizável com Depósito Autolimpante para Sofá e Roupas" loading="lazy" /></div>
+              <h2>Rolo Removedor Tira-Pelos Reutilizável com Depósito Autolimpante para Sofá e Roupas</h2>
+              <p class="card-dif">100% reutilizável (dispensa fitas adesivas ou pilhas), sistema de vai-e-vem que armazena os pelos no depósito traseiro com ejeção por botão.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 32,50</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2rD3sJk" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="12" data-titulo="suporte de celular para carro com trava automática por gravidade na saída de ar" data-cat="Acessórios para Veículos" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#12</span>
+                <span class="badge-cat">Acessórios para Veículos</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_12.jpg" width="400" height="400" alt="Suporte de Celular para Carro com Trava Automática por Gravidade na Saída de Ar" loading="lazy" /></div>
+              <h2>Suporte de Celular para Carro com Trava Automática por Gravidade na Saída de Ar</h2>
+              <p class="card-dif">Mecanismo inteligente por gravidade (colocou o celular, o próprio peso fecha as garras), acabamento premium e encaixe universal firme na saída de ar.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 26,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2sPeWf8" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="13" data-titulo="ralador e fatiador de legumes multifuncional de manivela 3 em 1 (tambor rotativo)" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#13</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_13.jpg" width="400" height="400" alt="Ralador e Fatiador de Legumes Multifuncional de Manivela 3 em 1 (Tambor Rotativo)" loading="lazy" /></div>
+              <h2>Ralador e Fatiador de Legumes Multifuncional de Manivela 3 em 1 (Tambor Rotativo)</h2>
+              <p class="card-dif">Ventosa de sucção na base que trava na bancada, 3 tambores intercambiáveis de aço inox (ralar fino, grosso e fatiar) e empurrador seguro sem contato com as mãos.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 42,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1vBoN6Y" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="14" data-titulo="fita dupla face mágica de silicone gel lavável e reutilizável (nano tape)" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#14</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_14.jpg" width="400" height="400" alt="Fita Dupla Face Mágica de Silicone Gel Lavável e Reutilizável (Nano Tape)" loading="lazy" /></div>
+              <h2>Fita Dupla Face Mágica de Silicone Gel Lavável e Reutilizável (Nano Tape)</h2>
+              <p class="card-dif">Gel de silicone nano elástico transparente, suporta até 1kg por pedaço, remove sem deixar resíduo de cola e pode ser lavada com água e reutilizada.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 21,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/22KiKnX" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="15" data-titulo="organizador e prato giratório 360 graus para temperos e armários (lazy susan)" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
+              <div class="card-topo">
+                <span class="badge-num">#15</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_15.jpg" width="400" height="400" alt="Organizador e Prato Giratório 360 Graus para Temperos e Armários (Lazy Susan)" loading="lazy" /></div>
+              <h2>Organizador e Prato Giratório 360 Graus para Temperos e Armários (Lazy Susan)</h2>
+              <p class="card-dif">Rotação suave 360 graus com rolamento interno de esferas de aço, borda lateral anti-queda e superfície interna emborrachada antiderrapante.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 32,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2xN1Nco" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="16" data-titulo="escova elétrica giratória de limpeza 5 em 1 recarregável usb" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#16</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_16.jpg" width="400" height="400" alt="Escova Elétrica Giratória de Limpeza 5 em 1 Recarregável USB" loading="lazy" /></div>
+              <h2>Escova Elétrica Giratória de Limpeza 5 em 1 Recarregável USB</h2>
+              <p class="card-dif">Motor de alta rotação sem fio, 5 cabeças intercambiáveis (esponja, escova dura, macia e pano) e recarga USB.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 42,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2aEM1oB" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="17" data-titulo="borrifador pulverizador de azeite e óleo em spray de vidro 200ml para air fryer" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#17</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_17.jpg" width="400" height="400" alt="Borrifador Pulverizador de Azeite e Óleo em Spray de Vidro 200ml para Air Fryer" loading="lazy" /></div>
+              <h2>Borrifador Pulverizador de Azeite e Óleo em Spray de Vidro 200ml para Air Fryer</h2>
+              <p class="card-dif">Frasco em vidro espesso de 200ml, bico pulverizador de névoa uniforme e sistema anti-gotejamento.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 22,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2BFeYgv" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="18" data-titulo="mini umidificador de ar ultrassônico portátil com led rgb usb" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#18</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_18.jpg" width="400" height="400" alt="Mini Umidificador de Ar Ultrassônico Portátil com LED RGB USB" loading="lazy" /></div>
+              <h2>Mini Umidificador de Ar Ultrassônico Portátil com LED RGB USB</h2>
+              <p class="card-dif">Tecnologia ultrassônica super silenciosa, iluminação LED suave para ambiente e alimentação USB universal.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 27,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1smymPQ" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="19" data-titulo="garrafa térmica inteligente inox 500ml com termômetro digital led na tampa" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#19</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_19.jpg" width="400" height="400" alt="Garrafa Térmica Inteligente Inox 500ml com Termômetro Digital LED na Tampa" loading="lazy" /></div>
+              <h2>Garrafa Térmica Inteligente Inox 500ml com Termômetro Digital LED na Tampa</h2>
+              <p class="card-dif">Tampa touch com visor LED da temperatura em tempo real, parede dupla em aço inox e peneira infusora interna.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 32,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1hfBptn" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="20" data-titulo="luminária projetor astronauta galáxia nebulosa com controle remoto" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#20</span>
+                <span class="badge-cat">Casa, Móveis e Decoração</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_20.jpg" width="400" height="400" alt="Luminária Projetor Astronauta Galáxia Nebulosa com Controle Remoto" loading="lazy" /></div>
+              <h2>Luminária Projetor Astronauta Galáxia Nebulosa com Controle Remoto</h2>
+              <p class="card-dif">Projeção de nebulosa e estrelas em alta definição, cabeça magnética giratória 360 graus, controle remoto e timer.</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 54,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/2CRrZ3B" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="21" data-titulo="kit whey protein concentrado 900g + coqueteleira" data-cat="Esportes e Suplementos" data-turbo="1" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#21</span>
+                <span class="badge-cat">Esportes e Suplementos</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_21.jpg" width="400" height="400" alt="Kit Whey Protein Concentrado 900g + Coqueteleira" loading="lazy" /></div>
+              <h2>Kit Whey Protein Concentrado 900g + Coqueteleira</h2>
+              <p class="card-dif">Pote de 900g alto teor proteico + coqueteleira inclusa</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 139,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1tonvmm" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="22" data-titulo="tênis masculino corrida e caminhada amortecimento leve" data-cat="Calçados, Roupas e Bolsas" data-turbo="1" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#22</span>
+                <span class="badge-cat">Calçados, Roupas e Bolsas</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_22.jpg" width="400" height="400" alt="Tênis Masculino Corrida e Caminhada Amortecimento Leve" loading="lazy" /></div>
+              <h2>Tênis Masculino Corrida e Caminhada Amortecimento Leve</h2>
+              <p class="card-dif">Solado leve com absorção de impacto e tecido respirável</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 179,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1fgbdkC" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="23" data-titulo="perfume importado masculino eau de parfum 100ml original" data-cat="Beleza e Cuidado Pessoal" data-turbo="1" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#23</span>
+                <span class="badge-cat">Beleza e Cuidado Pessoal</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_23.jpg" width="400" height="400" alt="Perfume Importado Masculino Eau de Parfum 100ml Original" loading="lazy" /></div>
+              <h2>Perfume Importado Masculino Eau de Parfum 100ml Original</h2>
+              <p class="card-dif">Frasco de 100ml alta fixação amadeirada marcante</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 219,90</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1Akky4G" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="24" data-titulo="perfume lattafa asad edp 100ml masculino original" data-cat="Beleza e Cuidado Pessoal" data-turbo="1" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#24</span>
+                <span class="badge-cat">Beleza e Cuidado Pessoal</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_24.jpg" width="400" height="400" alt="Perfume Lattafa Asad EDP 100ml Masculino Original" loading="lazy" /></div>
+              <h2>Perfume Lattafa Asad EDP 100ml Masculino Original</h2>
+              <p class="card-dif">Eau de Parfum Árabe 100ml original com fixação intensa e notas amadeiradas especiadas</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 130,00</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1bLirnC" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="25" data-titulo="creatina 300g max titanium 100% pura monohidratada" data-cat="Esportes e Suplementos" data-turbo="1" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#25</span>
+                <span class="badge-cat">Esportes e Suplementos</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_25.jpg" width="400" height="400" alt="Creatina 300g Max Titanium 100% Pura Monohidratada" loading="lazy" /></div>
+              <h2>Creatina 300g Max Titanium 100% Pura Monohidratada</h2>
+              <p class="card-dif">Pote 300g 100% pura monohidratada com laudo aprovado e alta solubilidade</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 87,55</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/16EcLVA" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="26" data-titulo="combo skincare vitamina c sabonete + ácido hialurônico" data-cat="Beleza e Cuidado Pessoal" data-turbo="1" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#26</span>
+                <span class="badge-cat">Beleza e Cuidado Pessoal</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_26.jpg" width="400" height="400" alt="Combo Skincare Vitamina C Sabonete + Ácido Hialurônico" loading="lazy" /></div>
+              <h2>Combo Skincare Vitamina C Sabonete + Ácido Hialurônico</h2>
+              <p class="card-dif">Rotina facial completa com Sabonete, Tônico, Vitamina C e Ácido Hialurônico</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 142,71</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/186vrFS" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="27" data-titulo="tênis olympikus feminino swift 6 corrida academia" data-cat="Calçados, Roupas e Bolsas" data-turbo="1" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#27</span>
+                <span class="badge-cat">Calçados, Roupas e Bolsas</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_27.jpg" width="400" height="400" alt="Tênis Olympikus Feminino Swift 6 Corrida Academia" loading="lazy" /></div>
+              <h2>Tênis Olympikus Feminino Swift 6 Corrida Academia</h2>
+              <p class="card-dif">Original Olympikus Swift 6 superleve com solado Evasense de alto amortecimento</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 249,99</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/1CqGpX8" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+            <article class="card-item card-abaixo-dobra" data-num="28" data-titulo="escova secadora philco pes30 4 em 1 1300w bivolt" data-cat="Beleza e Cuidado Pessoal" data-turbo="1" data-video="0">
+              <div class="card-topo">
+                <span class="badge-num">#28</span>
+                <span class="badge-cat">Beleza e Cuidado Pessoal</span>
+              </div>
+              <div class="card-foto-wrap"><img class="card-foto" src="fotos/produto_28.jpg" width="400" height="400" alt="Escova Secadora Philco PES30 4 em 1 1300W Bivolt" loading="lazy" /></div>
+              <h2>Escova Secadora Philco PES30 4 em 1 1300W Bivolt</h2>
+              <p class="card-dif">1300W Bivolt 4 em 1: seca, alisa, modela e dá volume com revestimento cerâmico</p>
+              <div class="card-preco-linha">
+                <span class="preco-faixa">Média de R$ 168,58</span>
+                <span class="selo-verificado">Link Oficial Verificado</span>
+              </div>
+              <a class="btn-comprar" href="https://meli.la/25MARyN" target="_blank" rel="noopener noreferrer">
+                VER OFERTA NO MERCADO LIVRE ↗
+              </a>
+            </article>
+            
+    </section>
+    <p class="vazio" id="avisoVazio">Nenhum achadinho encontrado com esse número ou nome.</p>
+
+    <footer>
+      Envio rápido para todo o Brasil pelo Mercado Livre • Links atualizados automaticamente.
+    </footer>
+  </main>
+
+  <script>
+    const campoBusca = document.getElementById('campoBusca');
+    const filtroCat = document.getElementById('filtroCat');
+    const cards = Array.from(document.querySelectorAll('.card-item'));
+    const avisoVazio = document.getElementById('avisoVazio');
+    const pilulas = Array.from(document.querySelectorAll('.pilula'));
+    let modoRapido = 'todos';
+
+    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+      document.getElementById('barraPreviaAdmin').style.display = 'block';
+    }
+
+    function filtrar() {
+      const q = campoBusca.value.trim().toLowerCase().replace(/^#/, '');
+      const cat = filtroCat.value;
+      let visiveis = 0;
+
+      for (const card of cards) {
+        const num = card.dataset.num;
+        const titulo = card.dataset.titulo;
+        const cardCat = card.dataset.cat;
+        const bateBusca = !q || num.includes(q) || titulo.includes(q);
+        const bateCat = cat === 'todas' || cardCat === cat;
+        const bateModo =
+          modoRapido === 'todos' ||
+          (modoRapido === 'turbo' && card.dataset.turbo === '1') ||
+          (modoRapido === 'video' && card.dataset.video === '1');
+        const mostrar = bateBusca && bateCat && bateModo;
+        card.style.display = mostrar ? 'flex' : 'none';
+        if (mostrar) visiveis++;
+      }
+
+      avisoVazio.style.display = visiveis === 0 ? 'block' : 'none';
+    }
+
+    for (const btn of pilulas) {
+      btn.addEventListener('click', () => {
+        pilulas.forEach((b) => b.classList.remove('ativa'));
+        btn.classList.add('ativa');
+        modoRapido = btn.dataset.modo;
+        filtrar();
+      });
+    }
+
+    campoBusca.addEventListener('input', filtrar);
+    filtroCat.addEventListener('change', filtrar);
+  </script>
+</body>
+</html>
