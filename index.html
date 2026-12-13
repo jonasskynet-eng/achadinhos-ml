@@ -1206,6 +1206,38 @@
       modalProduto.showModal();
     }
 
+    const TAGS_POR_CAT = {
+      'Ferramentas e Construção': '#ferramentas #facavocemesmo #casaeconstrucao #achadinhosmercadolivre #dicaboa #comprinha',
+      'Casa, Móveis e Decoração': '#dicasdecasa #cozinhapratica #casaorganizada #achadinhosmercadolivre #achadinhosuteis #comprinha',
+      'Eletrônicos e Áudio': '#tecnologia #gadgetsuteis #achadinhosmercadolivre #dicaboa #reviewreal #comprinha',
+      'Acessórios para Veículos': '#carro #cuidadoscomocarro #acessoriosautomotivos #achadinhosmercadolivre #dicaboa #comprinha',
+      'Pet Shop': '#petbrasil #amopets #dicaspet #achadinhosmercadolivre #achadinhosuteis #comprinha',
+      'Beleza e Cuidado Pessoal': '#autocuidado #beleza #perfumesimportados #achadinhosmercadolivre #dicaboa #comprinha',
+      'Esportes e Suplementos': '#treino #academia #suplementos #achadinhosmercadolivre #vidasaudavel #comprinha',
+      'Calçados, Roupas e Bolsas': '#tenis #corrida #modaconfortavel #achadinhosmercadolivre #dicaboa #comprinha',
+    };
+
+    const GANCHOS_HUMANOS = {
+      '01': 'Sério… quem ainda monta móvel na chave de fenda precisa ver essa maleta.',
+      '02': 'Quem inventou esse mini processador economizou meia hora da minha cozinha todo dia.',
+      '03': 'Nunca mais joguei pacote de biscoito murcho fora depois que achei isso.',
+      '04': 'Depois que você testa esse mop, nunca mais quer ver rodo e pano de chão na frente.',
+      '05': 'Chega de travar a coluna virando galão de 20 litros. Olha a praticidade disso.',
+      '06': 'Acender a luz do armário ou corredor só de passar perto muda tudo à noite.',
+      '07': 'Pequeno detalhe que deixa o banheiro com cara de hotel — sem nem encostar no frasco.',
+      '08': 'Aquelas facas sem corte que ficam jogadas na gaveta voltam a cortar em 3 passadas.',
+      '09': 'Fiquei surpreso com esse fone: mostra a bateria no visor e entrega um som bem limpo.',
+      '10': 'Limpa banco do carro, teclado e cantinho do sofá em segundos — cabe até no porta-luvas.',
+      '11': 'Quem tem pet em casa sabe o sufoco com pelo no sofá. Esse rolo resolve sem refil caro.',
+      '12': 'Só encaixar o celular com uma mão e ele trava sozinho. Bem mais seguro no trânsito.',
+      '13': 'Ralar queijo e legume sem ralar o dedo junto — esse aqui é daqueles achados que valem cada centavo.',
+      '14': 'Fixa quadro, régua de tomada e organizador sem furar a parede e ainda dá pra lavar e reutilizar.',
+      '15': 'Olha a diferença na bancada quando todos os temperos ficam num prato giratório 360°.',
+      '24': 'Perfume árabe marcante, projeção absurda e preço bem abaixo dos importados de shopping.',
+      '25': 'Creatina 100% pura da Max Titanium — custo-benefício excelente pra manter o treino em dia.',
+      '28': 'Seca, alisa e modela numa passada só. Salva demais nos dias de pressa.',
+    };
+
     for (const card of cards) {
       const btnDet = card.querySelector('.btn-detalhes');
       if (!btnDet) continue;
@@ -1218,12 +1250,15 @@
         const url = card.querySelector('.btn-comprar')?.href || '';
         const foto = card.querySelector('.card-foto')?.getAttribute('src') || '';
         const videoUrl = VIDEOS_PRODUTOS[num] || '';
+        const gancho = GANCHOS_HUMANOS[num] || `Olha o achado que eu separei hoje no Mercado Livre: ${titulo}.`;
+        const tags = TAGS_POR_CAT[cat] || '#achadinhosmercadolivre #achadinhosuteis #dicaboa #comprinha #ofertasreais';
         const mensagem =
-          `🔥 ACHADINHO #${num}: ${titulo}\n` +
-          `✅ ${dif}\n` +
-          `💰 ${preco}\n` +
-          `🛒 Link oficial no Mercado Livre: ${url}\n` +
-          `📲 Vitrine completa: https://jonasskynet-eng.github.io/achadinhos-ml/`;
+          `${gancho}\n\n` +
+          `Esse é o #${num} — ${titulo}.\n` +
+          `${dif} (${preco}).\n\n` +
+          `Se você quiser dar uma olhada sem compromisso, comenta "QUERO" aqui ou clica no link da Bio e digita #${num}.\n` +
+          `Link direto: ${url}\n\n` +
+          `${tags}`;
         abrirModalDados({ num, cat, titulo, dif, preco, url, foto, videoUrl, mensagem });
       });
     }
@@ -1232,11 +1267,13 @@
     if (btnTop3) {
       btnTop3.addEventListener('click', () => {
         const mensagemTop3 =
-          `🔥 TOP 3 ACHADINHOS DA COZINHA NO MERCADO LIVRE:\n` +
-          `#02 Mini Processador USB: https://meli.la/25WW43G\n` +
-          `#03 Mini Selador Térmico: https://meli.la/2PGXDMB\n` +
-          `#08 Afiador de Facas 3 Estágios: https://meli.la/231PtHH\n` +
-          `📲 Vitrine completa: https://jonasskynet-eng.github.io/achadinhos-ml/`;
+          `Sério… 3 comprinhas baratas do Mercado Livre que realmente facilitam o dia a dia na cozinha.\n\n` +
+          `Qual desses você colocaria na sua casa primeiro?\n` +
+          `• #02 Mini Processador USB (pica alho e tempero em segundos): https://meli.la/25WW43G\n` +
+          `• #03 Mini Selador Térmico (fecha pacote aberto na hora): https://meli.la/2PGXDMB\n` +
+          `• #08 Afiador 3 Estágios (recupera qualquer faca cega): https://meli.la/231PtHH\n\n` +
+          `Comenta "QUERO" ou o número dele aqui embaixo que eu te mando! Todos também estão na minha Bio.\n\n` +
+          `#cozinhapratica #dicasdecasa #achadinhosmercadolivre #achadinhosuteis #utensiliosdecozinha #comprinha`;
         abrirModalDados({
           num: '00',
           cat: 'Especial Cozinha',
