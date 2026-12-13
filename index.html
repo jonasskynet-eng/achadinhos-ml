@@ -466,6 +466,152 @@
       background: var(--verde);
       color: #052e16;
     }
+    .secao-agenda {
+      margin: 18px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .secao-agenda[hidden] {
+      display: none;
+    }
+    .agenda-cabecalho {
+      background: linear-gradient(135deg, rgba(234, 182, 56, 0.14), rgba(0, 210, 235, 0.08));
+      border: 1px solid rgba(234, 182, 56, 0.38);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .agenda-cabecalho h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--ouro);
+    }
+    .agenda-cabecalho p {
+      margin: 0;
+      color: var(--suave);
+      font-size: 0.9rem;
+    }
+    .agenda-progresso {
+      background: #0d1320;
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ciano);
+    }
+    .agenda-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .agenda-card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .agenda-card.postado {
+      border-color: rgba(34, 197, 94, 0.65);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.07), var(--card) 45%);
+    }
+    .agenda-card-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .agenda-dia-badge {
+      background: var(--ouro);
+      color: #0b0e14;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .agenda-card.postado .agenda-dia-badge {
+      background: var(--verde);
+      color: #052e16;
+    }
+    .agenda-hora {
+      color: var(--ciano);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .agenda-item-linha {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .agenda-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--borda);
+      flex-shrink: 0;
+    }
+    .agenda-item-titulo {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+    .agenda-arquivo {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--suave);
+      word-break: break-all;
+    }
+    .agenda-dica-story {
+      margin: 0;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      background: #0d121d;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.4;
+    }
+    .agenda-botoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn-agenda-sec, .btn-agenda-check {
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--borda);
+      background: #172033;
+      color: var(--texto);
+    }
+    .btn-agenda-sec:hover {
+      border-color: var(--ciano);
+      color: var(--ciano);
+    }
+    .btn-agenda-check {
+      grid-column: 1 / -1;
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+    .agenda-card.postado .btn-agenda-check {
+      background: var(--verde);
+      color: #052e16;
+      border-color: var(--verde);
+    }
 
   </style>
 </head>
@@ -486,7 +632,19 @@
       <button type="button" class="pilula ativa" data-modo="todos">Todos (28)</button>
       <button type="button" class="pilula" data-modo="turbo">🔥 Perfumes, Treino &amp; Beleza</button>
       <button type="button" class="pilula" data-modo="video">🎬 Vistos nos Vídeos</button>
+      <button type="button" class="pilula" data-modo="agenda">📅 Postagens do Dia (7 Dias)</button>
     </div>
+
+    <section class="secao-agenda" id="secaoAgenda" hidden aria-label="Calendário de postagens da semana">
+      <div class="agenda-cabecalho">
+        <div>
+          <h2>📅 Postagens do Dia — Calendário @jonascnc2015</h2>
+          <p>Escolha o dia, assista o vídeo, copie a legenda humanizada com tags e marque como postado.</p>
+        </div>
+        <span class="agenda-progresso" id="agendaProgresso">0 de 7 postados</span>
+      </div>
+      <div class="agenda-lista" id="agendaLista"></div>
+    </section>
 
     <section class="filtros" aria-label="Filtros da vitrine">
       <input id="campoBusca" type="search" placeholder="Digite o número do vídeo (ex: 01, 24) ou nome do produto..." aria-label="Buscar por número ou produto" />
@@ -1111,7 +1269,25 @@
       document.getElementById('barraPreviaAdmin').style.display = 'block';
     }
 
+    const secaoFiltros = document.querySelector('.filtros');
+    const gradeProdutos = document.getElementById('gradeProdutos');
+    const secaoAgenda = document.getElementById('secaoAgenda');
+    const agendaLista = document.getElementById('agendaLista');
+    const agendaProgresso = document.getElementById('agendaProgresso');
+
     function filtrar() {
+      if (modoRapido === 'agenda') {
+        secaoFiltros.style.display = 'none';
+        gradeProdutos.style.display = 'none';
+        avisoVazio.style.display = 'none';
+        secaoAgenda.hidden = false;
+        return;
+      }
+
+      secaoAgenda.hidden = true;
+      secaoFiltros.style.display = 'grid';
+      gradeProdutos.style.display = 'grid';
+
       const q = campoBusca.value.trim().toLowerCase().replace(/^#/, '');
       const cat = filtroCat.value;
       let visiveis = 0;
@@ -1303,6 +1479,181 @@
       if (e.target === modalProduto) modalProduto.close();
     });
     modalProduto.addEventListener('close', limparVideoModal);
+
+    const AGENDA_SEMANA = [
+      {
+        dia: 'Dia 1',
+        horario: '19h00',
+        num: '00',
+        titulo: 'Top 3 Achadinhos da Cozinha (#02, #03 e #08)',
+        arquivo: '00_TOP3_ACHADINHOS_COZINHA_02_03_08.mp4',
+        foto: 'fotos/produto_02.jpg',
+        story: 'Story: Enquete + 3 figurinhas de link (#02, #03 e #08) ou link da Vitrine.',
+      },
+      {
+        dia: 'Dia 2',
+        horario: '19h00',
+        num: '01',
+        titulo: 'Parafusadeira Inova 12V + 2 Baterias e Maleta',
+        arquivo: '01_parafusadeira_inova_cases_12v.mp4',
+        foto: 'fotos/produto_01.jpg',
+        story: 'Story: Enquete "Chave de fenda ou Parafusadeira?" + link https://meli.la/1zfWsQp',
+      },
+      {
+        dia: 'Dia 3',
+        horario: '12h00',
+        num: '04',
+        titulo: 'Mop Giratório Balde Centrifugador',
+        arquivo: '04_mop_giratorio_centrifugador.mp4',
+        foto: 'fotos/produto_04.jpg',
+        story: 'Story: Enquete "Mop ou pano raiz?" + link https://meli.la/2g25YNP',
+      },
+      {
+        dia: 'Dia 4',
+        horario: '19h00',
+        num: '05',
+        titulo: 'Bomba Elétrica Galão 20L USB',
+        arquivo: '05_bomba_eletrica_galao_20l.mp4',
+        foto: 'fotos/produto_05.jpg',
+        story: 'Story: Enquete "Já derrubou água virando galão?" + link https://meli.la/2SgKeeC',
+      },
+      {
+        dia: 'Dia 5',
+        horario: '19h00',
+        num: '09',
+        titulo: 'Fone Bluetooth TWS Display Digital',
+        arquivo: '09_fone_bluetooth_tws_display.mp4',
+        foto: 'fotos/produto_09.jpg',
+        story: 'Story: Enquete "Com fio ou Bluetooth?" + link https://meli.la/1W6XhTB',
+      },
+      {
+        dia: 'Dia 6',
+        horario: '12h00',
+        num: '10',
+        titulo: 'Mini Aspirador de Pó Portátil Sem Fio',
+        arquivo: '10_aspirador_portatil_sem_fio.mp4',
+        foto: 'fotos/produto_10.jpg',
+        story: 'Story: Enquete "Usaria no carro ou sofá?" + link https://meli.la/2aXJD5M',
+      },
+      {
+        dia: 'Dia 7',
+        horario: '19h00',
+        num: '15',
+        titulo: 'Porta-Temperos Giratório 360° + Stories 16%',
+        arquivo: '15_organizador_prato_giratorio_360.mp4',
+        foto: 'fotos/produto_15.jpg',
+        story: 'Stories Domingo 16%: #24 Lattafa (meli.la/1bLirnC) • #25 Creatina (meli.la/16EcLVA) • #28 Philco (meli.la/25MARyN)',
+      },
+    ];
+
+    function carregarPostados() {
+      try {
+        return JSON.parse(localStorage.getItem('achadinhos_postados_v1') || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function salvarPostados(mapa) {
+      try {
+        localStorage.setItem('achadinhos_postados_v1', JSON.stringify(mapa));
+      } catch {}
+    }
+
+    function obterLegendaPorNumero(num) {
+      if (num === '00') {
+        return (
+          `Sério… 3 comprinhas baratas do Mercado Livre que realmente facilitam o dia a dia na cozinha.\n\n` +
+          `Qual desses você colocaria na sua casa primeiro?\n` +
+          `• #02 Mini Processador USB: https://meli.la/25WW43G\n` +
+          `• #03 Mini Selador Térmico: https://meli.la/2PGXDMB\n` +
+          `• #08 Afiador 3 Estágios: https://meli.la/231PtHH\n\n` +
+          `Comenta "QUERO" ou o número dele aqui embaixo que eu te mando! Todos também estão na minha Bio.\n\n` +
+          `#cozinhapratica #dicasdecasa #achadinhosmercadolivre #achadinhosuteis #utensiliosdecozinha #comprinha`
+        );
+      }
+      const card = cards.find((c) => c.dataset.num.padStart(2, '0') === num);
+      if (!card) return '';
+      const titulo = card.querySelector('h2')?.textContent.trim() || '';
+      const cat = card.dataset.cat || '';
+      const dif = card.querySelector('.card-dif')?.textContent.trim() || '';
+      const preco = card.querySelector('.preco-faixa')?.textContent.trim() || '';
+      const url = card.querySelector('.btn-comprar')?.href || '';
+      const gancho = GANCHOS_HUMANOS[num] || `Olha o achado que eu separei hoje no Mercado Livre: ${titulo}.`;
+      const tags = TAGS_POR_CAT[cat] || '#achadinhosmercadolivre #achadinhosuteis #dicaboa #comprinha #ofertasreais';
+      return (
+        `${gancho}\n\n` +
+        `Esse é o #${num} — ${titulo}.\n` +
+        `${dif} (${preco}).\n\n` +
+        `Se você quiser dar uma olhada sem compromisso, comenta "QUERO" aqui ou clica no link da Bio e digita #${num}.\n` +
+        `Link direto: ${url}\n\n` +
+        `${tags}`
+      );
+    }
+
+    function renderizarAgenda() {
+      const postados = carregarPostados();
+      const totalFeitos = AGENDA_SEMANA.filter((item) => postados[item.dia]).length;
+      agendaProgresso.textContent = `${totalFeitos} de ${AGENDA_SEMANA.length} postados`;
+      agendaLista.innerHTML = '';
+
+      for (const item of AGENDA_SEMANA) {
+        const feito = Boolean(postados[item.dia]);
+        const el = document.createElement('article');
+        el.className = `agenda-card${feito ? ' postado' : ''}`;
+        el.innerHTML = `
+          <div class="agenda-card-topo">
+            <span class="agenda-dia-badge">${feito ? '✅ ' : ''}${item.dia}</span>
+            <span class="agenda-hora">⏰ ${item.horario}</span>
+          </div>
+          <div class="agenda-item-linha">
+            <img class="agenda-thumb" src="${item.foto}" alt="${item.titulo}" loading="lazy" />
+            <div>
+              <h3 class="agenda-item-titulo">${item.titulo}</h3>
+              <p class="agenda-arquivo">🎞️ ${item.arquivo}</p>
+            </div>
+          </div>
+          <p class="agenda-dica-story">📲 ${item.story}</p>
+          <div class="agenda-botoes">
+            <button type="button" class="btn-agenda-sec btn-ver-agenda">🎬 Vídeo e Legenda</button>
+            <button type="button" class="btn-agenda-sec btn-copiar-agenda">📋 Copiar Legenda</button>
+            <button type="button" class="btn-agenda-check">${feito ? '✅ Postado! (desmarcar)' : '☑️ Marcar como Postado'}</button>
+          </div>
+        `;
+
+        el.querySelector('.btn-ver-agenda').addEventListener('click', () => {
+          if (item.num === '00' && btnTop3) {
+            btnTop3.click();
+          } else {
+            const cardAlvo = cards.find((c) => c.dataset.num.padStart(2, '0') === item.num);
+            cardAlvo?.querySelector('.btn-detalhes')?.click();
+          }
+        });
+
+        const btnCopiarAgenda = el.querySelector('.btn-copiar-agenda');
+        btnCopiarAgenda.addEventListener('click', async () => {
+          const texto = obterLegendaPorNumero(item.num);
+          try {
+            await navigator.clipboard.writeText(texto);
+            btnCopiarAgenda.textContent = '✅ Copiado!';
+            setTimeout(() => { btnCopiarAgenda.textContent = '📋 Copiar Legenda'; }, 2000);
+          } catch {
+            btnCopiarAgenda.textContent = 'Abra Vídeo e Legenda';
+          }
+        });
+
+        el.querySelector('.btn-agenda-check').addEventListener('click', () => {
+          const atual = carregarPostados();
+          atual[item.dia] = !atual[item.dia];
+          salvarPostados(atual);
+          renderizarAgenda();
+        });
+
+        agendaLista.appendChild(el);
+      }
+    }
+
+    renderizarAgenda();
 
   </script>
 </body>
