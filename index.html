@@ -258,6 +258,192 @@
       color: var(--suave);
       font-size: 0.82rem;
     }
+
+    .btn-top3-video {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #eab638 0%, #f59e0b 100%);
+      color: #0b0e14;
+      border: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+    .btn-top3-video:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .card-acoes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .btn-detalhes {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: rgba(0, 210, 235, 0.12);
+      color: var(--ciano);
+      border: 1px solid rgba(0, 210, 235, 0.45);
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-detalhes:hover {
+      background: rgba(0, 210, 235, 0.22);
+      border-color: var(--ciano);
+    }
+    dialog.modal-produto {
+      width: min(540px, calc(100vw - 24px));
+      max-height: calc(100dvh - 32px);
+      padding: 0;
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      background: #101520;
+      color: var(--texto);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+    dialog.modal-produto::backdrop {
+      background: rgba(4, 7, 13, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .modal-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--borda);
+      background: #131927;
+    }
+    .modal-topo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .modal-titulo {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.3;
+    }
+    .btn-fechar-modal {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--texto);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-fechar-modal:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .modal-corpo {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      max-height: calc(100dvh - 115px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-midia-box {
+      background: #080b12;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-video {
+      width: 100%;
+      max-height: 420px;
+      background: #000000;
+      display: block;
+    }
+    .modal-foto-fallback {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-bloco {
+      background: #141b2a;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .modal-bloco h3 {
+      margin: 0 0 6px;
+      font-size: 0.86rem;
+      color: var(--ciano);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .modal-bloco p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--texto);
+    }
+    .modal-msg-texto {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: #e2e8f0;
+      background: #0b0f18;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0 10px;
+    }
+    .modal-botoes-msg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 460px) {
+      .modal-botoes-msg { grid-template-columns: 1fr; }
+    }
+    .btn-copiar-msg, .btn-wpp-msg {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-copiar-msg {
+      background: rgba(234, 182, 56, 0.16);
+      color: var(--ouro);
+      border-color: rgba(234, 182, 56, 0.5);
+    }
+    .btn-wpp-msg {
+      background: var(--verde);
+      color: #052e16;
+    }
+
   </style>
 </head>
 <body>
@@ -270,7 +456,7 @@
       <span class="selo-topo">OFERTAS NUMERADAS • COMPRA 100% SEGURA</span>
       <h1>Achadinhos do Jonas — Mercado Livre</h1>
       <p class="subtitulo">Digite o número do vídeo ou busque sua oferta verificada abaixo.</p>
-      <div class="topo-link-geral"><a class="btn-link-geral" href="https://www.mercadolivre.com.br/social/detonadormendona" target="_blank" rel="noopener noreferrer">⭐ VER MINHA LISTA COMPLETA DE OFERTAS ↗</a></div>
+      <div class="topo-link-geral"><button type="button" class="btn-top3-video" id="btnTop3Video">🎬 ASSISTIR VÍDEO TOP 3 COZINHA</button><a class="btn-link-geral" href="https://www.mercadolivre.com.br/social/detonadormendona" target="_blank" rel="noopener noreferrer">⭐ VER MINHA LISTA COMPLETA DE OFERTAS ↗</a></div>
     </header>
 
     <div class="pilulas-rapidas" role="group" aria-label="Atalhos de vitrine">
@@ -300,9 +486,12 @@
                 <span class="preco-faixa">Média de R$ 97,74</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1zfWsQp" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/1zfWsQp" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item" data-num="02" data-titulo="mini processador elétrico de alimentos usb 250ml com 3 lâminas inox" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -317,9 +506,12 @@
                 <span class="preco-faixa">Média de R$ 34,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/25WW43G" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/25WW43G" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item" data-num="03" data-titulo="mini selador térmico portátil de embalagens plásticas 2 em 1 usb" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -334,9 +526,12 @@
                 <span class="preco-faixa">Média de R$ 29,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2PGXDMB" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/2PGXDMB" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item" data-num="04" data-titulo="mop giratório com balde centrifugador e 2 refis de microfibra" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -351,9 +546,12 @@
                 <span class="preco-faixa">Média de R$ 59,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2g25YNP" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/2g25YNP" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item" data-num="05" data-titulo="bomba elétrica recarregável usb para galão de água 20l" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -368,9 +566,12 @@
                 <span class="preco-faixa">Média de R$ 27,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2SgKeeC" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/2SgKeeC" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item" data-num="06" data-titulo="lâmpada barra de led com sensor de movimento magnética recarregável usb" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -385,9 +586,12 @@
                 <span class="preco-faixa">Média de R$ 28,50</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1iK3a4o" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/1iK3a4o" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="07" data-titulo="dispensador automático de saboneteira e detergente com sensor de espuma" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -402,9 +606,12 @@
                 <span class="preco-faixa">Média de R$ 44,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/13zzzXC" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/13zzzXC" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="08" data-titulo="afiador e amolador de facas manual 3 estágios com base emborrachada" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -419,9 +626,12 @@
                 <span class="preco-faixa">Média de R$ 24,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/231PtHH" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/231PtHH" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="09" data-titulo="fone de ouvido bluetooth sem fio tws com case e display digital de bateria" data-cat="Eletrônicos e Áudio" data-turbo="0" data-video="1">
@@ -436,9 +646,12 @@
                 <span class="preco-faixa">Média de R$ 38,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1W6XhTB" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/1W6XhTB" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="10" data-titulo="aspirador de pó portátil sem fio automotivo e doméstico recarregável usb" data-cat="Acessórios para Veículos" data-turbo="0" data-video="1">
@@ -453,9 +666,12 @@
                 <span class="preco-faixa">Média de R$ 49,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2aXJD5M" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/2aXJD5M" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="11" data-titulo="rolo removedor tira-pelos reutilizável com depósito autolimpante para sofá e roupas" data-cat="Pet Shop" data-turbo="0" data-video="1">
@@ -470,9 +686,12 @@
                 <span class="preco-faixa">Média de R$ 32,50</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2rD3sJk" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/2rD3sJk" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="12" data-titulo="suporte de celular para carro com trava automática por gravidade na saída de ar" data-cat="Acessórios para Veículos" data-turbo="0" data-video="1">
@@ -487,9 +706,12 @@
                 <span class="preco-faixa">Média de R$ 26,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2sPeWf8" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/2sPeWf8" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="13" data-titulo="ralador e fatiador de legumes multifuncional de manivela 3 em 1 (tambor rotativo)" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -504,9 +726,12 @@
                 <span class="preco-faixa">Média de R$ 42,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1vBoN6Y" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/1vBoN6Y" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="14" data-titulo="fita dupla face mágica de silicone gel lavável e reutilizável (nano tape)" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -521,9 +746,12 @@
                 <span class="preco-faixa">Média de R$ 21,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/22KiKnX" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/22KiKnX" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="15" data-titulo="organizador e prato giratório 360 graus para temperos e armários (lazy susan)" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="1">
@@ -538,9 +766,12 @@
                 <span class="preco-faixa">Média de R$ 32,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2xN1Nco" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">🎬 VER VÍDEO, INFO E MENSAGEM</button>
+                <a class="btn-comprar" href="https://meli.la/2xN1Nco" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="16" data-titulo="escova elétrica giratória de limpeza 5 em 1 recarregável usb" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
@@ -555,9 +786,12 @@
                 <span class="preco-faixa">Média de R$ 42,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2aEM1oB" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/2aEM1oB" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="17" data-titulo="borrifador pulverizador de azeite e óleo em spray de vidro 200ml para air fryer" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
@@ -572,9 +806,12 @@
                 <span class="preco-faixa">Média de R$ 22,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2BFeYgv" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/2BFeYgv" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="18" data-titulo="mini umidificador de ar ultrassônico portátil com led rgb usb" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
@@ -589,9 +826,12 @@
                 <span class="preco-faixa">Média de R$ 27,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1smymPQ" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/1smymPQ" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="19" data-titulo="garrafa térmica inteligente inox 500ml com termômetro digital led na tampa" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
@@ -606,9 +846,12 @@
                 <span class="preco-faixa">Média de R$ 32,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1hfBptn" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/1hfBptn" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="20" data-titulo="luminária projetor astronauta galáxia nebulosa com controle remoto" data-cat="Casa, Móveis e Decoração" data-turbo="0" data-video="0">
@@ -623,9 +866,12 @@
                 <span class="preco-faixa">Média de R$ 54,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/2CRrZ3B" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/2CRrZ3B" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="21" data-titulo="kit whey protein concentrado 900g + coqueteleira" data-cat="Esportes e Suplementos" data-turbo="1" data-video="0">
@@ -640,9 +886,12 @@
                 <span class="preco-faixa">Média de R$ 139,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1tonvmm" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/1tonvmm" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="22" data-titulo="tênis masculino corrida e caminhada amortecimento leve" data-cat="Calçados, Roupas e Bolsas" data-turbo="1" data-video="0">
@@ -657,9 +906,12 @@
                 <span class="preco-faixa">Média de R$ 179,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1fgbdkC" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/1fgbdkC" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="23" data-titulo="perfume importado masculino eau de parfum 100ml original" data-cat="Beleza e Cuidado Pessoal" data-turbo="1" data-video="0">
@@ -674,9 +926,12 @@
                 <span class="preco-faixa">Média de R$ 219,90</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1Akky4G" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/1Akky4G" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="24" data-titulo="perfume lattafa asad edp 100ml masculino original" data-cat="Beleza e Cuidado Pessoal" data-turbo="1" data-video="0">
@@ -691,9 +946,12 @@
                 <span class="preco-faixa">Média de R$ 130,00</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1bLirnC" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/1bLirnC" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="25" data-titulo="creatina 300g max titanium 100% pura monohidratada" data-cat="Esportes e Suplementos" data-turbo="1" data-video="0">
@@ -708,9 +966,12 @@
                 <span class="preco-faixa">Média de R$ 87,55</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/16EcLVA" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/16EcLVA" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="26" data-titulo="combo skincare vitamina c sabonete + ácido hialurônico" data-cat="Beleza e Cuidado Pessoal" data-turbo="1" data-video="0">
@@ -725,9 +986,12 @@
                 <span class="preco-faixa">Média de R$ 142,71</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/186vrFS" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/186vrFS" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="27" data-titulo="tênis olympikus feminino swift 6 corrida academia" data-cat="Calçados, Roupas e Bolsas" data-turbo="1" data-video="0">
@@ -742,9 +1006,12 @@
                 <span class="preco-faixa">Média de R$ 249,99</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/1CqGpX8" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/1CqGpX8" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
             <article class="card-item card-abaixo-dobra" data-num="28" data-titulo="escova secadora philco pes30 4 em 1 1300w bivolt" data-cat="Beleza e Cuidado Pessoal" data-turbo="1" data-video="0">
@@ -759,9 +1026,12 @@
                 <span class="preco-faixa">Média de R$ 168,58</span>
                 <span class="selo-verificado">Link Oficial Verificado</span>
               </div>
-              <a class="btn-comprar" href="https://meli.la/25MARyN" target="_blank" rel="noopener noreferrer">
+              <div class="card-acoes">
+                <button type="button" class="btn-detalhes">ℹ️ VER INFO E MENSAGEM PRONTA</button>
+                <a class="btn-comprar" href="https://meli.la/25MARyN" target="_blank" rel="noopener noreferrer">
                 VER OFERTA NO MERCADO LIVRE ↗
               </a>
+              </div>
             </article>
             
     </section>
@@ -771,6 +1041,38 @@
       Envio rápido para todo o Brasil pelo Mercado Livre • Links atualizados automaticamente.
     </footer>
   </main>
+
+
+  <dialog class="modal-produto" id="modalProduto" aria-labelledby="modalTitulo">
+    <div class="modal-topo">
+      <div>
+        <div class="modal-topo-meta">
+          <span class="badge-num" id="modalBadgeNum">#01</span>
+          <span class="badge-cat" id="modalBadgeCat">Categoria</span>
+        </div>
+        <h2 class="modal-titulo" id="modalTitulo">Produto</h2>
+      </div>
+      <button type="button" class="btn-fechar-modal" id="btnFecharModal" aria-label="Fechar janela">✕</button>
+    </div>
+    <div class="modal-corpo">
+      <div class="modal-midia-box" id="modalMidiaBox"></div>
+      <div class="modal-bloco">
+        <h3>ℹ️ Informações do Produto</h3>
+        <p id="modalInfoTexto"></p>
+      </div>
+      <div class="modal-bloco">
+        <h3>💬 Mensagem Pronta para Compartilhar</h3>
+        <div class="modal-msg-texto" id="modalMsgTexto"></div>
+        <div class="modal-botoes-msg">
+          <button type="button" class="btn-copiar-msg" id="btnCopiarMsg">📋 Copiar mensagem</button>
+          <a class="btn-wpp-msg" id="btnWppMsg" href="#" target="_blank" rel="noopener noreferrer">📲 Enviar no WhatsApp</a>
+        </div>
+      </div>
+      <a class="btn-comprar" id="modalBtnComprar" href="#" target="_blank" rel="noopener noreferrer">
+        VER OFERTA NO MERCADO LIVRE ↗
+      </a>
+    </div>
+  </dialog>
 
   <script>
     const campoBusca = document.getElementById('campoBusca');
@@ -818,6 +1120,128 @@
 
     campoBusca.addEventListener('input', filtrar);
     filtroCat.addEventListener('change', filtrar);
+
+    const VIDEOS_PRODUTOS = {"00": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/00_TOP3_ACHADINHOS_COZINHA_02_03_08.mp4", "01": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/01_parafusadeira_inova_cases_12v.mp4", "02": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/02_mini_processador_usb_250ml.mp4", "03": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/03_mini_selador_termico_2em1.mp4", "04": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/04_mop_giratorio_centrifugador.mp4", "05": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/05_bomba_eletrica_galao_20l.mp4", "06": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/06_barra_led_sensor_movimento.mp4", "07": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/07_dispensador_automatico_espuma.mp4", "08": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/08_afiador_facas_3_estagios.mp4", "09": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/09_fone_bluetooth_tws_display.mp4", "10": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/10_aspirador_portatil_sem_fio.mp4", "11": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/11_rolo_tira_pelos_reutilizavel.mp4", "12": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/12_suporte_celular_veicular_gravidade.mp4", "13": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/13_ralador_legumes_manivela_3em1.mp4", "14": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/14_fita_dupla_face_magica_gel.mp4", "15": "https://github.com/jonasskynet-eng/achadinhos-ml/releases/download/v1.0-videos/15_organizador_prato_giratorio_360.mp4"};
+    const modalProduto = document.getElementById('modalProduto');
+    const btnFecharModal = document.getElementById('btnFecharModal');
+    const modalBadgeNum = document.getElementById('modalBadgeNum');
+    const modalBadgeCat = document.getElementById('modalBadgeCat');
+    const modalTitulo = document.getElementById('modalTitulo');
+    const modalMidiaBox = document.getElementById('modalMidiaBox');
+    const modalInfoTexto = document.getElementById('modalInfoTexto');
+    const modalMsgTexto = document.getElementById('modalMsgTexto');
+    const btnCopiarMsg = document.getElementById('btnCopiarMsg');
+    const btnWppMsg = document.getElementById('btnWppMsg');
+    const modalBtnComprar = document.getElementById('modalBtnComprar');
+    let mensagemAtual = '';
+
+    function limparVideoModal() {
+      const vid = modalMidiaBox.querySelector('video');
+      if (vid) {
+        vid.pause();
+        vid.removeAttribute('src');
+        vid.load();
+      }
+      modalMidiaBox.innerHTML = '';
+    }
+
+    function abrirModalDados({ num, cat, titulo, dif, preco, url, foto, videoUrl, mensagem }) {
+      limparVideoModal();
+      modalBadgeNum.textContent = num === '00' ? 'TOP 3' : `#${num}`;
+      modalBadgeCat.textContent = cat;
+      modalTitulo.textContent = titulo;
+      modalInfoTexto.textContent = `${dif}${preco ? ' • ' + preco : ''} • Link oficial verificado do Mercado Livre com entrega rápida.`;
+
+      if (videoUrl) {
+        const videoEl = document.createElement('video');
+        videoEl.className = 'modal-video';
+        videoEl.controls = true;
+        videoEl.playsInline = true;
+        videoEl.preload = 'metadata';
+        if (foto) videoEl.poster = foto;
+        videoEl.src = videoUrl;
+        modalMidiaBox.appendChild(videoEl);
+      } else if (foto) {
+        const imgEl = document.createElement('img');
+        imgEl.className = 'modal-foto-fallback';
+        imgEl.src = foto;
+        imgEl.alt = titulo;
+        modalMidiaBox.appendChild(imgEl);
+      }
+
+      mensagemAtual = mensagem;
+      modalMsgTexto.textContent = mensagem;
+      btnCopiarMsg.textContent = '📋 Copiar mensagem';
+      btnWppMsg.href = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
+      modalBtnComprar.href = url;
+      modalBtnComprar.textContent = num === '00'
+        ? 'VER TODOS OS ACHADINHOS NO MERCADO LIVRE ↗'
+        : 'VER OFERTA NO MERCADO LIVRE ↗';
+
+      modalProduto.showModal();
+    }
+
+    for (const card of cards) {
+      const btnDet = card.querySelector('.btn-detalhes');
+      if (!btnDet) continue;
+      btnDet.addEventListener('click', () => {
+        const num = card.dataset.num.padStart(2, '0');
+        const titulo = card.querySelector('h2')?.textContent.trim() || '';
+        const cat = card.dataset.cat || '';
+        const dif = card.querySelector('.card-dif')?.textContent.trim() || '';
+        const preco = card.querySelector('.preco-faixa')?.textContent.trim() || '';
+        const url = card.querySelector('.btn-comprar')?.href || '';
+        const foto = card.querySelector('.card-foto')?.getAttribute('src') || '';
+        const videoUrl = VIDEOS_PRODUTOS[num] || '';
+        const mensagem =
+          `🔥 ACHADINHO #${num}: ${titulo}\n` +
+          `✅ ${dif}\n` +
+          `💰 ${preco}\n` +
+          `🛒 Link oficial no Mercado Livre: ${url}\n` +
+          `📲 Vitrine completa: https://jonasskynet-eng.github.io/achadinhos-ml/`;
+        abrirModalDados({ num, cat, titulo, dif, preco, url, foto, videoUrl, mensagem });
+      });
+    }
+
+    const btnTop3 = document.getElementById('btnTop3Video');
+    if (btnTop3) {
+      btnTop3.addEventListener('click', () => {
+        const mensagemTop3 =
+          `🔥 TOP 3 ACHADINHOS DA COZINHA NO MERCADO LIVRE:\n` +
+          `#02 Mini Processador USB: https://meli.la/25WW43G\n` +
+          `#03 Mini Selador Térmico: https://meli.la/2PGXDMB\n` +
+          `#08 Afiador de Facas 3 Estágios: https://meli.la/231PtHH\n` +
+          `📲 Vitrine completa: https://jonasskynet-eng.github.io/achadinhos-ml/`;
+        abrirModalDados({
+          num: '00',
+          cat: 'Especial Cozinha',
+          titulo: 'Top 3 Achadinhos da Cozinha (#02, #03 e #08)',
+          dif: 'Vídeo oficial 9:16 reunindo Mini Processador USB, Mini Selador Térmico e Afiador 3 Estágios',
+          preco: '3 ofertas verificadas',
+          url: 'https://www.mercadolivre.com.br/social/detonadormendona',
+          foto: 'fotos/produto_02.jpg',
+          videoUrl: VIDEOS_PRODUTOS['00'],
+          mensagem: mensagemTop3,
+        });
+      });
+    }
+
+    btnCopiarMsg.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(mensagemAtual);
+        btnCopiarMsg.textContent = '✅ Mensagem copiada!';
+        setTimeout(() => { btnCopiarMsg.textContent = '📋 Copiar mensagem'; }, 2200);
+      } catch {
+        btnCopiarMsg.textContent = 'Selecione e copie acima';
+      }
+    });
+
+    btnFecharModal.addEventListener('click', () => modalProduto.close());
+    modalProduto.addEventListener('click', (e) => {
+      if (e.target === modalProduto) modalProduto.close();
+    });
+    modalProduto.addEventListener('close', limparVideoModal);
+
   </script>
 </body>
 </html>
