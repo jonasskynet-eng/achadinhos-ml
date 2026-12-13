@@ -438,20 +438,20 @@
     }
     .modal-botoes-msg {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
-    @media (max-width: 460px) {
+    @media (max-width: 560px) {
       .modal-botoes-msg { grid-template-columns: 1fr; }
     }
-    .btn-copiar-msg, .btn-wpp-msg {
+    .btn-copiar-msg, .btn-copiar-tiktok, .btn-wpp-msg {
       display: inline-flex;
       justify-content: center;
       align-items: center;
       gap: 6px;
-      padding: 10px 12px;
+      padding: 10px 10px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -461,6 +461,14 @@
       background: rgba(234, 182, 56, 0.16);
       color: var(--ouro);
       border-color: rgba(234, 182, 56, 0.5);
+    }
+    .btn-copiar-tiktok {
+      background: rgba(0, 210, 235, 0.14);
+      color: #67e8f9;
+      border-color: rgba(0, 210, 235, 0.5);
+    }
+    .btn-copiar-tiktok:hover {
+      background: rgba(0, 210, 235, 0.24);
     }
     .btn-wpp-msg {
       background: var(--verde);
@@ -601,6 +609,19 @@
       border-color: var(--ciano);
       color: var(--ciano);
     }
+    .btn-agenda-full {
+      grid-column: 1 / -1;
+    }
+    .btn-agenda-tiktok {
+      background: rgba(0, 210, 235, 0.12);
+      border-color: rgba(0, 210, 235, 0.45);
+      color: #67e8f9;
+    }
+    .btn-agenda-tiktok:hover {
+      background: rgba(0, 210, 235, 0.22);
+      border-color: var(--ciano);
+      color: #cffafe;
+    }
     .btn-agenda-check {
       grid-column: 1 / -1;
       background: rgba(34, 197, 94, 0.14);
@@ -638,8 +659,8 @@
     <section class="secao-agenda" id="secaoAgenda" hidden aria-label="Calendário de postagens da semana">
       <div class="agenda-cabecalho">
         <div>
-          <h2>📅 Postagens do Dia — Calendário @jonascnc2015</h2>
-          <p>Escolha o dia, assista o vídeo, copie a legenda humanizada com tags e marque como postado.</p>
+          <h2>📅 Postagens do Dia — Instagram (@jonascnc2015) &amp; TikTok (@jonascnc)</h2>
+          <p>Escolha o dia, assista o vídeo, copie a legenda pronta para Instagram ou TikTok e marque como postado.</p>
         </div>
         <span class="agenda-progresso" id="agendaProgresso">0 de 7 postados</span>
       </div>
@@ -1246,8 +1267,9 @@
           <h3>💬 Mensagem Pronta para Compartilhar</h3>
           <div class="modal-msg-texto" id="modalMsgTexto"></div>
           <div class="modal-botoes-msg">
-            <button type="button" class="btn-copiar-msg" id="btnCopiarMsg">📋 Copiar mensagem</button>
-            <a class="btn-wpp-msg" id="btnWppMsg" href="#" target="_blank" rel="noopener noreferrer">📲 Enviar no WhatsApp</a>
+            <button type="button" class="btn-copiar-msg" id="btnCopiarMsg">📸 Legenda Insta</button>
+            <button type="button" class="btn-copiar-tiktok" id="btnCopiarTiktok">🎵 Legenda TikTok</button>
+            <a class="btn-wpp-msg" id="btnWppMsg" href="#" target="_blank" rel="noopener noreferrer">📲 WhatsApp</a>
           </div>
         </div>
         <a class="btn-comprar" id="modalBtnComprar" href="#" target="_blank" rel="noopener noreferrer">
@@ -1332,9 +1354,11 @@
     const modalInfoTexto = document.getElementById('modalInfoTexto');
     const modalMsgTexto = document.getElementById('modalMsgTexto');
     const btnCopiarMsg = document.getElementById('btnCopiarMsg');
+    const btnCopiarTiktok = document.getElementById('btnCopiarTiktok');
     const btnWppMsg = document.getElementById('btnWppMsg');
     const modalBtnComprar = document.getElementById('modalBtnComprar');
     let mensagemAtual = '';
+    let mensagemTiktokAtual = '';
 
     function limparVideoModal() {
       const vid = modalMidiaBox.querySelector('video');
@@ -1346,7 +1370,7 @@
       modalMidiaBox.innerHTML = '';
     }
 
-    function abrirModalDados({ num, cat, titulo, dif, preco, url, foto, videoUrl, mensagem }) {
+    function abrirModalDados({ num, cat, titulo, dif, preco, url, foto, videoUrl, mensagem, mensagemTiktok }) {
       limparVideoModal();
       modalBadgeNum.textContent = num === '00' ? 'TOP 3' : `#${num}`;
       modalBadgeCat.textContent = cat;
@@ -1371,8 +1395,10 @@
       }
 
       mensagemAtual = mensagem;
+      mensagemTiktokAtual = mensagemTiktok || obterLegendaTikTokPorNumero(num);
       modalMsgTexto.textContent = mensagem;
-      btnCopiarMsg.textContent = '📋 Copiar mensagem';
+      btnCopiarMsg.textContent = '📸 Legenda Insta';
+      btnCopiarTiktok.textContent = '🎵 Legenda TikTok';
       btnWppMsg.href = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
       modalBtnComprar.href = url;
       modalBtnComprar.textContent = num === '00'
@@ -1467,10 +1493,20 @@
     btnCopiarMsg.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(mensagemAtual);
-        btnCopiarMsg.textContent = '✅ Mensagem copiada!';
-        setTimeout(() => { btnCopiarMsg.textContent = '📋 Copiar mensagem'; }, 2200);
+        btnCopiarMsg.textContent = '✅ Insta copiado!';
+        setTimeout(() => { btnCopiarMsg.textContent = '📸 Legenda Insta'; }, 2200);
       } catch {
-        btnCopiarMsg.textContent = 'Selecione e copie acima';
+        btnCopiarMsg.textContent = 'Selecione acima';
+      }
+    });
+
+    btnCopiarTiktok.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(mensagemTiktokAtual);
+        btnCopiarTiktok.textContent = '✅ TikTok copiado!';
+        setTimeout(() => { btnCopiarTiktok.textContent = '🎵 Legenda TikTok'; }, 2200);
+      } catch {
+        btnCopiarTiktok.textContent = 'Erro ao copiar';
       }
     });
 
@@ -1591,6 +1627,41 @@
       );
     }
 
+    const TAGS_TIKTOK_POR_CAT = {
+      'Ferramentas e Construção': '#ferramentas #facavocemesmo #achadinhosmercadolivre #achadinhos #dicasdecasa',
+      'Casa, Móveis e Decoração': '#cozinhapratica #dicasdecasa #achadinhosmercadolivre #achadinhos #tiktokmademebuyit',
+      'Eletrônicos e Áudio': '#tecnologia #gadgets #achadinhosmercadolivre #achadinhos #reviewbrasil',
+      'Acessórios para Veículos': '#carro #acessorioscarro #achadinhosmercadolivre #achadinhos #dicaboa',
+      'Pet Shop': '#petbrasil #dicaspet #achadinhosmercadolivre #achadinhos #casaorganizada',
+      'Beleza e Cuidado Pessoal': '#autocuidado #perfumaria #achadinhosmercadolivre #achadinhos #beleza',
+      'Esportes e Suplementos': '#treino #academia #suplementos #achadinhosmercadolivre #achadinhos',
+      'Calçados, Roupas e Bolsas': '#tenis #corrida #achadinhosmercadolivre #achadinhos #modabrasil',
+    };
+
+    function obterLegendaTikTokPorNumero(num) {
+      if (num === '00') {
+        return (
+          `3 achadinhos baratos da cozinha no Mercado Livre que salvam tempo todo dia 👀\n\n` +
+          `Qual você usaria primeiro: #02 Processador USB, #03 Selador Térmico ou #08 Afiador 3 Estágios?\n` +
+          `Comenta o número aqui ou clica no link da Bio! 👇\n\n` +
+          `#cozinhapratica #dicasdecasa #achadinhosmercadolivre #achadinhos #tiktokmademebuyit`
+        );
+      }
+      const card = cards.find((c) => c.dataset.num.padStart(2, '0') === num);
+      if (!card) return '';
+      const titulo = card.querySelector('h2')?.textContent.trim() || '';
+      const cat = card.dataset.cat || '';
+      const preco = card.querySelector('.preco-faixa')?.textContent.trim() || '';
+      const gancho = GANCHOS_HUMANOS[num] || `Olha esse achadinho do Mercado Livre: ${titulo}.`;
+      const tagsTt = TAGS_TIKTOK_POR_CAT[cat] || '#achadinhosmercadolivre #achadinhos #tiktokmademebuyit #dicaboa #ofertas';
+      return (
+        `${gancho}\n\n` +
+        `Produto #${num} (${preco}) — link oficial do Mercado Livre na minha Bio! 👇\n` +
+        `Comenta "#${num}" se você teria em casa.\n\n` +
+        `${tagsTt}`
+      );
+    }
+
     function renderizarAgenda() {
       const postados = carregarPostados();
       const totalFeitos = AGENDA_SEMANA.filter((item) => postados[item.dia]).length;
@@ -1615,8 +1686,9 @@
           </div>
           <p class="agenda-dica-story">📲 ${item.story}</p>
           <div class="agenda-botoes">
-            <button type="button" class="btn-agenda-sec btn-ver-agenda">🎬 Vídeo e Legenda</button>
-            <button type="button" class="btn-agenda-sec btn-copiar-agenda">📋 Copiar Legenda</button>
+            <button type="button" class="btn-agenda-sec btn-agenda-full btn-ver-agenda">🎬 Assistir Vídeo e Ver Detalhes</button>
+            <button type="button" class="btn-agenda-sec btn-copiar-agenda">📸 Copiar Instagram</button>
+            <button type="button" class="btn-agenda-sec btn-agenda-tiktok btn-copiar-tiktok-agenda">🎵 Copiar TikTok</button>
             <button type="button" class="btn-agenda-check">${feito ? '✅ Postado! (desmarcar)' : '☑️ Marcar como Postado'}</button>
           </div>
         `;
@@ -1635,10 +1707,22 @@
           const texto = obterLegendaPorNumero(item.num);
           try {
             await navigator.clipboard.writeText(texto);
-            btnCopiarAgenda.textContent = '✅ Copiado!';
-            setTimeout(() => { btnCopiarAgenda.textContent = '📋 Copiar Legenda'; }, 2000);
+            btnCopiarAgenda.textContent = '✅ Insta copiado!';
+            setTimeout(() => { btnCopiarAgenda.textContent = '📸 Copiar Instagram'; }, 2000);
           } catch {
-            btnCopiarAgenda.textContent = 'Abra Vídeo e Legenda';
+            btnCopiarAgenda.textContent = 'Abra Vídeo e Detalhes';
+          }
+        });
+
+        const btnCopiarTiktokAgenda = el.querySelector('.btn-copiar-tiktok-agenda');
+        btnCopiarTiktokAgenda.addEventListener('click', async () => {
+          const texto = obterLegendaTikTokPorNumero(item.num);
+          try {
+            await navigator.clipboard.writeText(texto);
+            btnCopiarTiktokAgenda.textContent = '✅ TikTok copiado!';
+            setTimeout(() => { btnCopiarTiktokAgenda.textContent = '🎵 Copiar TikTok'; }, 2000);
+          } catch {
+            btnCopiarTiktokAgenda.textContent = 'Erro ao copiar';
           }
         });
 
