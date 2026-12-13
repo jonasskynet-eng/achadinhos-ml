@@ -302,8 +302,8 @@
       border-color: var(--ciano);
     }
     dialog.modal-produto {
-      width: min(540px, calc(100vw - 24px));
-      max-height: calc(100dvh - 32px);
+      width: min(920px, calc(100vw - 24px));
+      max-height: calc(100dvh - 28px);
       padding: 0;
       border: 1px solid var(--borda);
       border-radius: 20px;
@@ -313,7 +313,7 @@
       overflow: hidden;
     }
     dialog.modal-produto::backdrop {
-      background: rgba(4, 7, 13, 0.78);
+      background: rgba(4, 7, 13, 0.82);
       backdrop-filter: blur(4px);
     }
     .modal-topo {
@@ -321,7 +321,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      padding: 16px 18px 12px;
+      padding: 14px 18px 12px;
       border-bottom: 1px solid var(--borda);
       background: #131927;
     }
@@ -355,13 +355,23 @@
     .modal-corpo {
       padding: 16px 18px 20px;
       overflow-y: auto;
-      max-height: calc(100dvh - 115px);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      max-height: calc(100dvh - 110px);
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 740px) {
+      .modal-corpo {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
     }
     .modal-midia-box {
-      background: #080b12;
+      flex-shrink: 0;
+      width: 100%;
+      background: #05070c;
       border: 1px solid var(--borda);
       border-radius: 14px;
       overflow: hidden;
@@ -371,16 +381,29 @@
     }
     .modal-video {
       width: 100%;
-      max-height: 420px;
+      height: min(560px, 68dvh);
+      object-fit: contain;
       background: #000000;
       display: block;
     }
+    @media (max-width: 740px) {
+      .modal-video {
+        height: auto;
+        max-height: 60dvh;
+      }
+    }
     .modal-foto-fallback {
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
+    }
+    .modal-coluna-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
     }
     .modal-bloco {
       background: #141b2a;
@@ -1056,21 +1079,23 @@
     </div>
     <div class="modal-corpo">
       <div class="modal-midia-box" id="modalMidiaBox"></div>
-      <div class="modal-bloco">
-        <h3>ℹ️ Informações do Produto</h3>
-        <p id="modalInfoTexto"></p>
-      </div>
-      <div class="modal-bloco">
-        <h3>💬 Mensagem Pronta para Compartilhar</h3>
-        <div class="modal-msg-texto" id="modalMsgTexto"></div>
-        <div class="modal-botoes-msg">
-          <button type="button" class="btn-copiar-msg" id="btnCopiarMsg">📋 Copiar mensagem</button>
-          <a class="btn-wpp-msg" id="btnWppMsg" href="#" target="_blank" rel="noopener noreferrer">📲 Enviar no WhatsApp</a>
+      <div class="modal-coluna-info">
+        <div class="modal-bloco">
+          <h3>ℹ️ Informações do Produto</h3>
+          <p id="modalInfoTexto"></p>
         </div>
+        <div class="modal-bloco">
+          <h3>💬 Mensagem Pronta para Compartilhar</h3>
+          <div class="modal-msg-texto" id="modalMsgTexto"></div>
+          <div class="modal-botoes-msg">
+            <button type="button" class="btn-copiar-msg" id="btnCopiarMsg">📋 Copiar mensagem</button>
+            <a class="btn-wpp-msg" id="btnWppMsg" href="#" target="_blank" rel="noopener noreferrer">📲 Enviar no WhatsApp</a>
+          </div>
+        </div>
+        <a class="btn-comprar" id="modalBtnComprar" href="#" target="_blank" rel="noopener noreferrer">
+          VER OFERTA NO MERCADO LIVRE ↗
+        </a>
       </div>
-      <a class="btn-comprar" id="modalBtnComprar" href="#" target="_blank" rel="noopener noreferrer">
-        VER OFERTA NO MERCADO LIVRE ↗
-      </a>
     </div>
   </dialog>
 
