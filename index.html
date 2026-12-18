@@ -170,12 +170,48 @@
       text-align: right;
     }
     .card-foto-wrap {
+      position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
       background: #0d121c;
       border: 1px solid var(--borda);
+    }
+    .selo-foto-stack {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .selo-foto-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    .tag-quente {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #ffffff;
+    }
+    .tag-video {
+      background: rgba(11, 14, 20, 0.88);
+      color: var(--ciano);
+      border: 1px solid rgba(0, 210, 235, 0.7);
+    }
+    .tag-presente {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #ffffff;
+    }
+    .tag-barato {
+      background: rgba(34, 197, 94, 0.92);
+      color: #052e16;
     }
     .card-foto {
       width: 100%;
@@ -217,16 +253,18 @@
       display: block;
       text-align: center;
       text-decoration: none;
-      background: var(--ouro);
-      color: #000000;
-      font-weight: 800;
+      background: linear-gradient(135deg, #f5c242 0%, #eab308 100%);
+      color: #05070c;
+      font-weight: 900;
       padding: 13px 14px;
       border-radius: 12px;
-      font-size: 0.92rem;
-      transition: filter 0.15s ease;
+      font-size: 0.93rem;
+      box-shadow: 0 6px 18px rgba(234, 182, 56, 0.22);
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
     .btn-comprar:hover {
       filter: brightness(1.08);
+      transform: translateY(-1px);
     }
     .vazio {
       text-align: center;
@@ -735,6 +773,114 @@
     .btn-rodape-painel:hover {
       color: var(--ciano);
     }
+    .barra-confianca {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 14px 0 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      color: #bbf7d0;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .kits-rapidos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0 14px;
+    }
+    .kit-btn {
+      background: rgba(0, 210, 235, 0.08);
+      color: #bae6fd;
+      border: 1px dashed rgba(0, 210, 235, 0.45);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .kit-btn:hover, .kit-btn.ativa {
+      background: var(--ciano);
+      color: #05070c;
+      border-style: solid;
+    }
+    .destaque-direto {
+      margin: 14px 0 22px;
+      background: linear-gradient(135deg, rgba(234, 182, 56, 0.16), rgba(19, 24, 35, 0.96) 55%);
+      border: 2px solid var(--ouro);
+      border-radius: 20px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 16px 40px rgba(234, 182, 56, 0.14);
+    }
+    .destaque-direto[hidden] {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .destaque-direto { grid-template-columns: 1fr; }
+    }
+    .destaque-direto-foto {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--borda);
+    }
+    .destaque-direto-selo {
+      display: inline-block;
+      background: var(--ouro);
+      color: #05070c;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .destaque-direto h2 {
+      font-size: 1.25rem;
+      margin: 0 0 8px;
+    }
+    .destaque-direto-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .destaque-direto-acoes .btn-comprar {
+      flex: 1 1 220px;
+      font-size: 1rem;
+      padding: 14px 18px;
+    }
+    .btn-agenda-kwai {
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(249, 115, 22, 0.5);
+      color: #fdba74;
+    }
+    .btn-agenda-kwai:hover {
+      background: rgba(249, 115, 22, 0.24);
+      border-color: #fb923c;
+      color: #ffedd5;
+    }
+    .btn-agenda-link {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #d8b4fe;
+    }
+    .btn-agenda-link:hover {
+      background: rgba(168, 85, 247, 0.24);
+      border-color: #c084fc;
+      color: #f3e8ff;
+    }
 
   </style>
 </head>
@@ -749,7 +895,14 @@
       <h1>Achadinhos do Jonas — Mercado Livre</h1>
       <p class="subtitulo">Digite o número do vídeo ou busque sua oferta verificada abaixo.</p>
       <div class="topo-link-geral"><button type="button" class="btn-top3-video" id="btnTop3Video">🎬 ASSISTIR VÍDEO TOP 3 COZINHA</button><a class="btn-link-geral" href="https://www.mercadolivre.com.br/social/detonadormendona" target="_blank" rel="noopener noreferrer">⭐ VER MINHA LISTA COMPLETA DE OFERTAS ↗</a></div>
+      <div class="barra-confianca">
+        <span>✅ Links oficiais verificados</span>
+        <span>🔒 Compra garantida pelo Mercado Livre</span>
+        <span>⚡ Preços podem mudar a qualquer momento</span>
+      </div>
     </header>
+
+    <section class="destaque-direto" id="destaqueDireto" hidden aria-label="Oferta em destaque selecionada"></section>
 
     <div class="pilulas-rapidas" role="group" aria-label="Atalhos de vitrine">
       <button type="button" class="pilula ativa" data-modo="todos">Todos (28)</button>
@@ -758,11 +911,18 @@
       <button type="button" class="pilula" data-modo="agenda">📅 Postagens do Dia (7 Dias)</button>
     </div>
 
+    <div class="kits-rapidos" role="group" aria-label="Kits prontos por tema">
+      <button type="button" class="kit-btn" data-kit="cozinha">🍳 Kit Cozinha</button>
+      <button type="button" class="kit-btn" data-kit="carro">🚗 Kit Carro</button>
+      <button type="button" class="kit-btn" data-kit="casa">🏠 Casa Inteligente</button>
+      <button type="button" class="kit-btn" data-kit="presentes">🎁 Presentes de Natal</button>
+    </div>
+
     <section class="secao-agenda" id="secaoAgenda" hidden aria-label="Calendário de postagens da semana">
       <div class="agenda-cabecalho">
         <div>
-          <h2>📅 Postagens do Dia — Instagram (@jonascnc2015) &amp; TikTok (@jonascnc)</h2>
-          <p>Escolha o dia, assista o vídeo, copie a legenda pronta para Instagram ou TikTok e marque como postado.</p>
+          <h2>📅 Postagens do Dia — Instagram (@jonascnc2015) • TikTok (@jonascnc) • Kwai (Jonas C N C)</h2>
+          <p>Escolha o dia, assista o vídeo, copie a legenda turbinada para cada rede ou o link direto (?p=XX) pro Pinterest e Stories.</p>
         </div>
         <span class="agenda-progresso" id="agendaProgresso">0 de 7 postados</span>
       </div>
@@ -1423,7 +1583,16 @@
     const cards = Array.from(document.querySelectorAll('.card-item'));
     const avisoVazio = document.getElementById('avisoVazio');
     const pilulas = Array.from(document.querySelectorAll('.pilula'));
+    const kitBtns = Array.from(document.querySelectorAll('.kit-btn'));
+    const destaqueDireto = document.getElementById('destaqueDireto');
+    const KITS_PRODUTOS = {
+      cozinha: ['02', '03', '08', '13', '15', '17'],
+      carro: ['10', '12'],
+      casa: ['04', '05', '06', '07', '14', '16', '18', '19', '20'],
+      presentes: ['01', '09', '20', '23', '24', '26', '27', '28'],
+    };
     let modoRapido = 'todos';
+    let kitAtivo = '';
 
     if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
       document.getElementById('barraPreviaAdmin').style.display = 'block';
@@ -1509,9 +1678,12 @@
         const bateBusca = !q || num.includes(q) || titulo.includes(q);
         const bateCat = cat === 'todas' || cardCat === cat;
         const bateModo =
-          modoRapido === 'todos' ||
-          (modoRapido === 'turbo' && card.dataset.turbo === '1') ||
-          (modoRapido === 'video' && card.dataset.video === '1');
+          (kitAtivo && KITS_PRODUTOS[kitAtivo]?.includes(num.padStart(2, '0'))) ||
+          (!kitAtivo && (
+            modoRapido === 'todos' ||
+            (modoRapido === 'turbo' && card.dataset.turbo === '1') ||
+            (modoRapido === 'video' && card.dataset.video === '1')
+          ));
         const mostrar = bateBusca && bateCat && bateModo;
         card.style.display = mostrar ? 'flex' : 'none';
         if (mostrar) visiveis++;
@@ -1523,10 +1695,53 @@
     for (const btn of pilulas) {
       btn.addEventListener('click', () => {
         pilulas.forEach((b) => b.classList.remove('ativa'));
+        kitBtns.forEach((b) => b.classList.remove('ativa'));
+        kitAtivo = '';
         btn.classList.add('ativa');
         modoRapido = btn.dataset.modo;
         filtrar();
       });
+    }
+
+    for (const kbtn of kitBtns) {
+      kbtn.addEventListener('click', () => {
+        const alvo = kbtn.dataset.kit;
+        if (kitAtivo === alvo) {
+          kitAtivo = '';
+          kbtn.classList.remove('ativa');
+          modoRapido = 'todos';
+          pilulas.forEach((b) => b.classList.toggle('ativa', b.dataset.modo === 'todos'));
+        } else {
+          kitAtivo = alvo;
+          modoRapido = 'todos';
+          pilulas.forEach((b) => b.classList.remove('ativa'));
+          kitBtns.forEach((b) => b.classList.toggle('ativa', b.dataset.kit === alvo));
+        }
+        filtrar();
+      });
+    }
+
+    // Injeta selos visuais de alta conversão sobre as fotos dos cards
+    const MAIS_PROCURADOS = new Set(['01', '02', '04', '05', '10']);
+    const PRESENTES_NATAL = new Set(['20', '24', '26', '27', '28']);
+    for (const card of cards) {
+      const wrap = card.querySelector('.card-foto-wrap');
+      if (!wrap) continue;
+      const num = card.dataset.num.padStart(2, '0');
+      const precoTxt = card.querySelector('.preco-faixa')?.textContent || '';
+      const matchPreco = precoTxt.match(/R\$\s*([\d.,]+)/);
+      const precoNum = matchPreco ? parseFloat(matchPreco[1].replace('.', '').replace(',', '.')) : 999;
+      const tags = [];
+      if (MAIS_PROCURADOS.has(num)) tags.push('<span class="selo-foto-tag tag-quente">🔥 MAIS PROCURADO</span>');
+      else if (PRESENTES_NATAL.has(num)) tags.push('<span class="selo-foto-tag tag-presente">🎁 PRESENTE</span>');
+      else if (precoNum <= 50) tags.push('<span class="selo-foto-tag tag-barato">⚡ ATÉ R$ 50</span>');
+      if (card.dataset.video === '1') tags.push('<span class="selo-foto-tag tag-video">🎬 VÍDEO</span>');
+      if (tags.length) {
+        const stack = document.createElement('div');
+        stack.className = 'selo-foto-stack';
+        stack.innerHTML = tags.join('');
+        wrap.appendChild(stack);
+      }
     }
 
     campoBusca.addEventListener('input', filtrar);
@@ -1609,24 +1824,24 @@
     };
 
     const GANCHOS_HUMANOS = {
-      '01': 'Sério… quem ainda monta móvel na chave de fenda precisa ver essa maleta.',
-      '02': 'Quem inventou esse mini processador economizou meia hora da minha cozinha todo dia.',
-      '03': 'Nunca mais joguei pacote de biscoito murcho fora depois que achei isso.',
-      '04': 'Depois que você testa esse mop, nunca mais quer ver rodo e pano de chão na frente.',
-      '05': 'Chega de travar a coluna virando galão de 20 litros. Olha a praticidade disso.',
-      '06': 'Acender a luz do armário ou corredor só de passar perto muda tudo à noite.',
-      '07': 'Pequeno detalhe que deixa o banheiro com cara de hotel — sem nem encostar no frasco.',
-      '08': 'Aquelas facas sem corte que ficam jogadas na gaveta voltam a cortar em 3 passadas.',
-      '09': 'Fiquei surpreso com esse fone: mostra a bateria no visor e entrega um som bem limpo.',
-      '10': 'Limpa banco do carro, teclado e cantinho do sofá em segundos — cabe até no porta-luvas.',
-      '11': 'Quem tem pet em casa sabe o sufoco com pelo no sofá. Esse rolo resolve sem refil caro.',
-      '12': 'Só encaixar o celular com uma mão e ele trava sozinho. Bem mais seguro no trânsito.',
+      '01': 'Montar móvel na mão e ficar com o pulso doendo nunca mais. 😅 Menos de R$ 100 nessa maleta completa com 2 baterias e 27 peças!',
+      '02': 'Quem inventou esse mini processador economizou meia hora da minha cozinha todo dia — e sai por menos de R$ 35.',
+      '03': 'Nunca mais joguei pacote de biscoito murcho fora depois que achei esse selador baratinho de R$ 29.',
+      '04': 'Chega de torcer pano de chão na mão! Depois que você testa esse mop centrifugador, nunca mais quer ver rodo na frente.',
+      '05': 'Chega de travar a coluna virando galão de 20 litros. Olha o preço dessa bomba elétrica USB (menos de R$ 30)!',
+      '06': 'Acender a luz do armário ou corredor só de passar perto muda tudo à noite — sem furar parede.',
+      '07': 'Pequeno detalhe de R$ 44 que deixa o banheiro com cara de hotel — sem nem encostar no frasco.',
+      '08': 'Aquelas facas sem corte que ficam jogadas na gaveta voltam a cortar em 3 passadas por menos de R$ 25.',
+      '09': 'Fiquei surpreso com esse fone de menos de R$ 40: mostra a bateria no visor digital e entrega um som bem limpo.',
+      '10': 'Parece caro, mas sai por menos de R$ 50: limpa banco do carro, teclado e cantinho do sofá em segundos!',
+      '11': 'Quem tem pet em casa sabe o sufoco com pelo no sofá. Esse rolo resolve sem gastar com refil caro.',
+      '12': 'Só encaixar o celular com uma mão e ele trava sozinho. Bem mais seguro no trânsito por R$ 26.',
       '13': 'Ralar queijo e legume sem ralar o dedo junto — esse aqui é daqueles achados que valem cada centavo.',
       '14': 'Fixa quadro, régua de tomada e organizador sem furar a parede e ainda dá pra lavar e reutilizar.',
-      '15': 'Olha a diferença na bancada quando todos os temperos ficam num prato giratório 360°.',
-      '24': 'Perfume árabe marcante, projeção absurda e preço bem abaixo dos importados de shopping.',
-      '25': 'Creatina 100% pura da Max Titanium — custo-benefício excelente pra manter o treino em dia.',
-      '28': 'Seca, alisa e modela numa passada só. Salva demais nos dias de pressa.',
+      '15': 'Olha a diferença na bancada quando todos os temperos ficam num prato giratório 360° por R$ 32.',
+      '24': 'Cheiro de perfume de R$ 600 pagando cerca de R$ 130: Lattafa Asad original com projeção absurda.',
+      '25': 'Creatina 100% pura da Max Titanium com laudo aprovado — custo-benefício excelente pra manter o treino em dia.',
+      '28': 'Seca, alisa e modela numa passada só (1300W bivolt). Salva demais nos dias de pressa.',
     };
 
     for (const card of cards) {
@@ -1860,6 +2075,31 @@
       );
     }
 
+    function obterLegendaKwaiPorNumero(num) {
+      if (num === '00') {
+        return (
+          `3 achadinhos baratos da cozinha no Mercado Livre que salvam todo dia! 👀🍳\n` +
+          `Qual você compraria primeiro: #02, #03 ou #08? Comenta o número ou clica no link da minha Bio! 👇\n` +
+          `#achadinhos #mercadolivre #cozinhapratica #dicasdecasa #achadinhosmercadolivre`
+        );
+      }
+      const card = cards.find((c) => c.dataset.num.padStart(2, '0') === num);
+      if (!card) return '';
+      const preco = card.querySelector('.preco-faixa')?.textContent.trim() || '';
+      const gancho = GANCHOS_HUMANOS[num] || `Olha esse achadinho do Mercado Livre (#${num})!`;
+      return (
+        `${gancho}\n` +
+        `Você teria esse em casa (${preco})? Comenta "${num}" ou clica no link da minha Bio! 👇\n` +
+        `#achadinhos #mercadolivre #dicasdecasa #achadinhosmercadolivre #ofertas`
+      );
+    }
+
+    function obterLinkDiretoProduto(num) {
+      return num === '00'
+        ? 'https://jonasskynet-eng.github.io/achadinhos-ml/'
+        : `https://jonasskynet-eng.github.io/achadinhos-ml/?p=${num}`;
+    }
+
     function renderizarAgenda() {
       const postados = carregarPostados();
       const totalFeitos = AGENDA_SEMANA.filter((item) => postados[item.dia]).length;
@@ -1887,6 +2127,8 @@
             <button type="button" class="btn-agenda-sec btn-agenda-full btn-ver-agenda">🎬 Assistir Vídeo e Ver Detalhes</button>
             <button type="button" class="btn-agenda-sec btn-copiar-agenda">📸 Copiar Instagram</button>
             <button type="button" class="btn-agenda-sec btn-agenda-tiktok btn-copiar-tiktok-agenda">🎵 Copiar TikTok</button>
+            <button type="button" class="btn-agenda-sec btn-agenda-kwai btn-copiar-kwai-agenda">🧡 Copiar Kwai</button>
+            <button type="button" class="btn-agenda-sec btn-agenda-link btn-copiar-link-agenda">🔗 Link ?p=${item.num}</button>
             <button type="button" class="btn-agenda-check">${feito ? '✅ Postado! (desmarcar)' : '☑️ Marcar como Postado'}</button>
           </div>
         `;
@@ -1921,6 +2163,30 @@
             setTimeout(() => { btnCopiarTiktokAgenda.textContent = '🎵 Copiar TikTok'; }, 2000);
           } catch {
             btnCopiarTiktokAgenda.textContent = 'Erro ao copiar';
+          }
+        });
+
+        const btnCopiarKwaiAgenda = el.querySelector('.btn-copiar-kwai-agenda');
+        btnCopiarKwaiAgenda.addEventListener('click', async () => {
+          const texto = obterLegendaKwaiPorNumero(item.num);
+          try {
+            await navigator.clipboard.writeText(texto);
+            btnCopiarKwaiAgenda.textContent = '✅ Kwai copiado!';
+            setTimeout(() => { btnCopiarKwaiAgenda.textContent = '🧡 Copiar Kwai'; }, 2000);
+          } catch {
+            btnCopiarKwaiAgenda.textContent = 'Erro ao copiar';
+          }
+        });
+
+        const btnCopiarLinkAgenda = el.querySelector('.btn-copiar-link-agenda');
+        btnCopiarLinkAgenda.addEventListener('click', async () => {
+          const linkDireto = obterLinkDiretoProduto(item.num);
+          try {
+            await navigator.clipboard.writeText(linkDireto);
+            btnCopiarLinkAgenda.textContent = '✅ Link copiado!';
+            setTimeout(() => { btnCopiarLinkAgenda.textContent = `🔗 Link ?p=${item.num}`; }, 2000);
+          } catch {
+            btnCopiarLinkAgenda.textContent = linkDireto;
           }
         });
 
@@ -2036,6 +2302,38 @@
       pilulas.forEach((b) => b.classList.remove('ativa'));
       modoRapido = 'metricas';
       filtrar();
+    } else {
+      const paramP = new URLSearchParams(location.search).get('p');
+      if (paramP) {
+        const alvoNum = paramP.replace(/\D/g, '').padStart(2, '0');
+        const cardAlvo = cards.find((c) => c.dataset.num.padStart(2, '0') === alvoNum);
+        if (cardAlvo && destaqueDireto) {
+          const titulo = cardAlvo.querySelector('h2')?.textContent.trim() || '';
+          const dif = cardAlvo.querySelector('.card-dif')?.textContent.trim() || '';
+          const preco = cardAlvo.querySelector('.preco-faixa')?.textContent.trim() || '';
+          const url = cardAlvo.querySelector('.btn-comprar')?.href || '';
+          const foto = cardAlvo.querySelector('.card-foto')?.getAttribute('src') || '';
+          const temVideo = cardAlvo.dataset.video === '1';
+          destaqueDireto.innerHTML = `
+            <img class="destaque-direto-foto" src="${foto}" alt="${titulo}" />
+            <div>
+              <span class="destaque-direto-selo">🎯 OFERTA QUE VOCÊ CLICOU • #${alvoNum}</span>
+              <h2>${titulo}</h2>
+              <p class="card-dif" style="margin-bottom:8px;">${dif}</p>
+              <div style="font-weight:800; color:#fff; font-size:1.05rem;">${preco} • <span style="color:#5eead4;">Link Oficial Verificado</span></div>
+              <div class="destaque-direto-acoes">
+                <a class="btn-comprar" id="btnDestaqueComprar" href="${url}" target="_blank" rel="noopener noreferrer">🛒 COMPRAR NO MERCADO LIVRE AGORA ↗</a>
+                ${temVideo ? '<button type="button" class="btn-agenda-sec btn-agenda-tiktok" id="btnDestaqueVideo">🎬 Assistir Vídeo</button>' : ''}
+                <button type="button" class="btn-agenda-sec" id="btnDestaqueFechar">Ver todos os 28</button>
+              </div>
+            </div>
+          `;
+          destaqueDireto.hidden = false;
+          document.getElementById('btnDestaqueComprar')?.addEventListener('click', () => registrarEvento(`oferta_${alvoNum}`));
+          document.getElementById('btnDestaqueVideo')?.addEventListener('click', () => cardAlvo.querySelector('.btn-detalhes')?.click());
+          document.getElementById('btnDestaqueFechar')?.addEventListener('click', () => { destaqueDireto.hidden = true; });
+        }
+      }
     }
 
   </script>
