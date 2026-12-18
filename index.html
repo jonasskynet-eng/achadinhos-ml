@@ -633,6 +633,108 @@
       color: #052e16;
       border-color: var(--verde);
     }
+    .secao-metricas {
+      margin: 18px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .secao-metricas[hidden] {
+      display: none;
+    }
+    .metricas-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-rotulo {
+      font-size: 0.8rem;
+      color: var(--suave);
+      margin-bottom: 6px;
+    }
+    .kpi-valor {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--ouro);
+    }
+    .kpi-valor.ciano { color: var(--ciano); }
+    .kpi-valor.verde { color: var(--verde); }
+    .metricas-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .ranking-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ranking-item {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .ranking-item.destaque {
+      border-color: rgba(234, 182, 56, 0.55);
+      background: linear-gradient(90deg, rgba(234, 182, 56, 0.08), var(--card) 55%);
+    }
+    .ranking-titulo {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .ranking-barra-wrap {
+      width: 100%;
+      height: 7px;
+      background: #0b0f18;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .ranking-barra {
+      height: 100%;
+      background: linear-gradient(90deg, var(--ciano), var(--ouro));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .ranking-numeros {
+      text-align: right;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    .ranking-numeros strong {
+      color: var(--ouro);
+      font-size: 0.96rem;
+    }
+    .ranking-numeros span {
+      display: block;
+      color: var(--suave);
+      font-size: 0.76rem;
+    }
+    .btn-rodape-painel {
+      background: none;
+      border: none;
+      color: var(--suave);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-left: 8px;
+      padding: 2px 4px;
+    }
+    .btn-rodape-painel:hover {
+      color: var(--ciano);
+    }
 
   </style>
 </head>
@@ -665,6 +767,41 @@
         <span class="agenda-progresso" id="agendaProgresso">0 de 7 postados</span>
       </div>
       <div class="agenda-lista" id="agendaLista"></div>
+    </section>
+
+    <section class="secao-metricas" id="secaoMetricas" hidden aria-label="Painel de cliques por produto">
+      <div class="agenda-cabecalho">
+        <div>
+          <h2>📊 Painel de Cliques por Produto (Ao Vivo)</h2>
+          <p>Acompanhe quantas pessoas visitaram sua vitrine e quais dos 28 produtos recebem mais cliques para o Mercado Livre.</p>
+        </div>
+        <div class="metricas-acoes">
+          <button type="button" class="btn-agenda-sec btn-agenda-tiktok" id="btnAtualizarMetricas">🔄 Atualizar agora</button>
+          <a class="btn-agenda-sec" href="https://www.mercadolivre.com.br/afiliados/dashboard" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">📈 Painel Mercado Livre ↗</a>
+          <button type="button" class="btn-agenda-sec" id="btnVoltarVitrine">← Voltar à Vitrine</button>
+        </div>
+      </div>
+      <div class="metricas-kpis">
+        <div class="kpi-card">
+          <div class="kpi-rotulo">👀 Visitas na Vitrine</div>
+          <div class="kpi-valor ciano" id="kpiVisitas">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-rotulo">🛒 Cliques em Ofertas (ML)</div>
+          <div class="kpi-valor" id="kpiCliquesOfertas">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-rotulo">🎬 Vídeos / Detalhes Abertos</div>
+          <div class="kpi-valor" id="kpiCliquesVideos">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-rotulo">📈 Taxa de Clique (Vitrine → ML)</div>
+          <div class="kpi-valor verde" id="kpiCtr">—</div>
+        </div>
+      </div>
+      <div class="ranking-lista" id="rankingLista">
+        <p style="color: var(--suave); text-align: center;">Carregando cliques ao vivo...</p>
+      </div>
     </section>
 
     <section class="filtros" aria-label="Filtros da vitrine">
@@ -1241,6 +1378,7 @@
 
     <footer>
       Envio rápido para todo o Brasil pelo Mercado Livre • Links atualizados automaticamente.
+      <button type="button" class="btn-rodape-painel" id="btnAbrirPainelMetricas">📊 Painel de Cliques</button>
     </footer>
   </main>
 
@@ -1296,8 +1434,58 @@
     const secaoAgenda = document.getElementById('secaoAgenda');
     const agendaLista = document.getElementById('agendaLista');
     const agendaProgresso = document.getElementById('agendaProgresso');
+    const secaoMetricas = document.getElementById('secaoMetricas');
+    const rankingLista = document.getElementById('rankingLista');
+    const kpiVisitas = document.getElementById('kpiVisitas');
+    const kpiCliquesOfertas = document.getElementById('kpiCliquesOfertas');
+    const kpiCliquesVideos = document.getElementById('kpiCliquesVideos');
+    const kpiCtr = document.getElementById('kpiCtr');
+
+    const ABACUS_NS = 'jonas-achadinhos-ml-v1';
+    const MODO_PAINEL_URL = new URLSearchParams(location.search).get('painel') === '1';
+
+    function registrarEvento(chave) {
+      if (MODO_PAINEL_URL || location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;
+      try {
+        fetch(`https://abacus.jasoncameron.dev/hit/${ABACUS_NS}/${encodeURIComponent(chave)}`, {
+          mode: 'cors',
+          keepalive: true,
+        }).catch(() => {});
+      } catch {}
+    }
+
+    async function lerContador(chave) {
+      try {
+        const res = await fetch(`https://abacus.jasoncameron.dev/get/${ABACUS_NS}/${encodeURIComponent(chave)}`, {
+          mode: 'cors',
+          cache: 'no-store',
+        });
+        if (!res.ok) return 0;
+        const dados = await res.json();
+        return Number(dados?.value) || 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    if (!sessionStorage.getItem('vitrine_visita_ok')) {
+      sessionStorage.setItem('vitrine_visita_ok', '1');
+      registrarEvento('visitas_vitrine');
+    }
 
     function filtrar() {
+      if (modoRapido === 'metricas') {
+        secaoFiltros.style.display = 'none';
+        gradeProdutos.style.display = 'none';
+        avisoVazio.style.display = 'none';
+        secaoAgenda.hidden = true;
+        secaoMetricas.hidden = false;
+        carregarPainelMetricas();
+        return;
+      }
+
+      secaoMetricas.hidden = true;
+
       if (modoRapido === 'agenda') {
         secaoFiltros.style.display = 'none';
         gradeProdutos.style.display = 'none';
@@ -1401,6 +1589,7 @@
       btnCopiarTiktok.textContent = '🎵 Legenda TikTok';
       btnWppMsg.href = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
       modalBtnComprar.href = url;
+      modalBtnComprar.dataset.num = num;
       modalBtnComprar.textContent = num === '00'
         ? 'VER TODOS OS ACHADINHOS NO MERCADO LIVRE ↗'
         : 'VER OFERTA NO MERCADO LIVRE ↗';
@@ -1441,10 +1630,18 @@
     };
 
     for (const card of cards) {
+      const btnComprarCard = card.querySelector('.btn-comprar');
+      if (btnComprarCard) {
+        btnComprarCard.addEventListener('click', () => {
+          const num = card.dataset.num.padStart(2, '0');
+          registrarEvento(`oferta_${num}`);
+        });
+      }
       const btnDet = card.querySelector('.btn-detalhes');
       if (!btnDet) continue;
       btnDet.addEventListener('click', () => {
         const num = card.dataset.num.padStart(2, '0');
+        registrarEvento(`video_${num}`);
         const titulo = card.querySelector('h2')?.textContent.trim() || '';
         const cat = card.dataset.cat || '';
         const dif = card.querySelector('.card-dif')?.textContent.trim() || '';
@@ -1468,6 +1665,7 @@
     const btnTop3 = document.getElementById('btnTop3Video');
     if (btnTop3) {
       btnTop3.addEventListener('click', () => {
+        registrarEvento('video_00');
         const mensagemTop3 =
           `Sério… 3 comprinhas baratas do Mercado Livre que realmente facilitam o dia a dia na cozinha.\n\n` +
           `Qual desses você colocaria na sua casa primeiro?\n` +
@@ -1738,6 +1936,107 @@
     }
 
     renderizarAgenda();
+
+    modalBtnComprar.addEventListener('click', () => {
+      const num = modalBtnComprar.dataset.num || '00';
+      registrarEvento(num === '00' ? 'oferta_lista_completa' : `oferta_${num}`);
+    });
+
+    const btnListaTopo = document.querySelector('.btn-link-geral');
+    if (btnListaTopo) {
+      btnListaTopo.addEventListener('click', () => registrarEvento('oferta_lista_completa'));
+    }
+
+    async function carregarPainelMetricas() {
+      rankingLista.innerHTML = '<p style="color: var(--suave); text-align: center;">Consultando cliques ao vivo dos 28 produtos...</p>';
+      const [visitas, listaCompleta, top3Videos] = await Promise.all([
+        lerContador('visitas_vitrine'),
+        lerContador('oferta_lista_completa'),
+        lerContador('video_00'),
+      ]);
+
+      const itens = await Promise.all(
+        cards.map(async (card) => {
+          const num = card.dataset.num.padStart(2, '0');
+          const titulo = card.querySelector('h2')?.textContent.trim() || `Produto #${num}`;
+          const [cliquesOferta, cliquesVideo] = await Promise.all([
+            lerContador(`oferta_${num}`),
+            lerContador(`video_${num}`),
+          ]);
+          return { num, titulo, cliquesOferta, cliquesVideo };
+        })
+      );
+
+      const totalOfertas = listaCompleta + itens.reduce((acc, i) => acc + i.cliquesOferta, 0);
+      const totalVideos = top3Videos + itens.reduce((acc, i) => acc + i.cliquesVideo, 0);
+      const ctr = visitas > 0 ? ((totalOfertas / visitas) * 100).toFixed(1) : '0.0';
+
+      kpiVisitas.textContent = visitas;
+      kpiCliquesOfertas.textContent = totalOfertas;
+      kpiCliquesVideos.textContent = totalVideos;
+      kpiCtr.textContent = `${ctr}%`;
+
+      itens.sort((a, b) => (b.cliquesOferta - a.cliquesOferta) || (b.cliquesVideo - a.cliquesVideo) || a.num.localeCompare(b.num));
+      const maxCliques = Math.max(1, ...itens.map((i) => i.cliquesOferta));
+
+      rankingLista.innerHTML = '';
+
+      if (listaCompleta > 0 || top3Videos > 0) {
+        const resumoTopo = document.createElement('div');
+        resumoTopo.className = 'ranking-item destaque';
+        resumoTopo.innerHTML = `
+          <span class="badge-num">TOPO</span>
+          <div>
+            <div class="ranking-titulo">Botões de Destaque do Cabeçalho (Lista Completa + Vídeo Top 3)</div>
+            <div class="ranking-barra-wrap"><div class="ranking-barra" style="width: 100%"></div></div>
+          </div>
+          <div class="ranking-numeros">
+            <strong>🛒 ${listaCompleta}</strong>
+            <span>🎬 ${top3Videos} vídeos Top 3</span>
+          </div>
+        `;
+        rankingLista.appendChild(resumoTopo);
+      }
+
+      for (const item of itens) {
+        const pct = item.cliquesOferta > 0 ? Math.max(8, Math.round((item.cliquesOferta / maxCliques) * 100)) : 0;
+        const row = document.createElement('div');
+        row.className = `ranking-item${item.cliquesOferta > 0 ? ' destaque' : ''}`;
+        row.innerHTML = `
+          <span class="badge-num">#${item.num}</span>
+          <div>
+            <div class="ranking-titulo">${item.titulo}</div>
+            <div class="ranking-barra-wrap"><div class="ranking-barra" style="width: ${pct}%"></div></div>
+          </div>
+          <div class="ranking-numeros">
+            <strong>🛒 ${item.cliquesOferta}</strong>
+            <span>🎬 ${item.cliquesVideo} aberturas</span>
+          </div>
+        `;
+        rankingLista.appendChild(row);
+      }
+    }
+
+    document.getElementById('btnAbrirPainelMetricas')?.addEventListener('click', () => {
+      pilulas.forEach((b) => b.classList.remove('ativa'));
+      modoRapido = 'metricas';
+      filtrar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btnAtualizarMetricas')?.addEventListener('click', carregarPainelMetricas);
+
+    document.getElementById('btnVoltarVitrine')?.addEventListener('click', () => {
+      modoRapido = 'todos';
+      pilulas.forEach((b) => b.classList.toggle('ativa', b.dataset.modo === 'todos'));
+      filtrar();
+    });
+
+    if (MODO_PAINEL_URL) {
+      pilulas.forEach((b) => b.classList.remove('ativa'));
+      modoRapido = 'metricas';
+      filtrar();
+    }
 
   </script>
 </body>
