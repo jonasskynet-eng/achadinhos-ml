@@ -896,7 +896,7 @@
       <p class="subtitulo">Digite o número do vídeo ou busque sua oferta verificada abaixo.</p>
       <div class="topo-link-geral"><button type="button" class="btn-top3-video" id="btnTop3Video">🎬 ASSISTIR VÍDEO TOP 3 COZINHA</button><a class="btn-link-geral" href="https://www.mercadolivre.com.br/social/detonadormendona" target="_blank" rel="noopener noreferrer">⭐ VER MINHA LISTA COMPLETA DE OFERTAS ↗</a></div>
       <div class="barra-confianca">
-        <span>✅ Links oficiais verificados</span>
+        <span id="seloVerificadoHoje">✅ Links oficiais verificados hoje</span>
         <span>🔒 Compra garantida pelo Mercado Livre</span>
         <span>⚡ Preços podem mudar a qualquer momento</span>
       </div>
@@ -916,6 +916,8 @@
       <button type="button" class="kit-btn" data-kit="carro">🚗 Kit Carro</button>
       <button type="button" class="kit-btn" data-kit="casa">🏠 Casa Inteligente</button>
       <button type="button" class="kit-btn" data-kit="presentes">🎁 Presentes de Natal</button>
+      <button type="button" class="kit-btn" data-kit="ate35">💸 Até R$ 35</button>
+      <button type="button" class="kit-btn" data-kit="ate60">⚡ Até R$ 60</button>
     </div>
 
     <section class="secao-agenda" id="secaoAgenda" hidden aria-label="Calendário de postagens da semana">
@@ -1567,7 +1569,8 @@
           <div class="modal-botoes-msg">
             <button type="button" class="btn-copiar-msg" id="btnCopiarMsg">📸 Legenda Insta</button>
             <button type="button" class="btn-copiar-tiktok" id="btnCopiarTiktok">🎵 Legenda TikTok</button>
-            <a class="btn-wpp-msg" id="btnWppMsg" href="#" target="_blank" rel="noopener noreferrer">📲 WhatsApp</a>
+            <button type="button" class="btn-copiar-tiktok" id="btnCopiarLinkModal" style="background:rgba(168,85,247,0.14);border-color:rgba(168,85,247,0.5);color:#d8b4fe;">🔗 Link ?p=</button>
+            <a class="btn-wpp-msg" id="btnWppMsg" href="#" target="_blank" rel="noopener noreferrer" style="grid-column: 1 / -1;">📲 Enviar no WhatsApp</a>
           </div>
         </div>
         <a class="btn-comprar" id="modalBtnComprar" href="#" target="_blank" rel="noopener noreferrer">
@@ -1591,6 +1594,13 @@
       casa: ['04', '05', '06', '07', '14', '16', '18', '19', '20'],
       presentes: ['01', '09', '20', '23', '24', '26', '27', '28'],
     };
+    const seloHojeEl = document.getElementById('seloVerificadoHoje');
+    if (seloHojeEl) {
+      const hoje = new Date();
+      const dd = String(hoje.getDate()).padStart(2, '0');
+      const mm = String(hoje.getMonth() + 1).padStart(2, '0');
+      seloHojeEl.textContent = `✅ Links oficiais verificados hoje (${dd}/${mm})`;
+    }
     let modoRapido = 'todos';
     let kitAtivo = '';
 
@@ -1677,7 +1687,12 @@
         const cardCat = card.dataset.cat;
         const bateBusca = !q || num.includes(q) || titulo.includes(q);
         const bateCat = cat === 'todas' || cardCat === cat;
+        const precoTxtCard = card.querySelector('.preco-faixa')?.textContent || '';
+        const matchPrecoCard = precoTxtCard.match(/R\$\s*([\d.,]+)/);
+        const precoNumCard = matchPrecoCard ? parseFloat(matchPrecoCard[1].replace('.', '').replace(',', '.')) : 999;
         const bateModo =
+          (kitAtivo === 'ate35' && precoNumCard <= 35) ||
+          (kitAtivo === 'ate60' && precoNumCard <= 60) ||
           (kitAtivo && KITS_PRODUTOS[kitAtivo]?.includes(num.padStart(2, '0'))) ||
           (!kitAtivo && (
             modoRapido === 'todos' ||
@@ -1758,10 +1773,12 @@
     const modalMsgTexto = document.getElementById('modalMsgTexto');
     const btnCopiarMsg = document.getElementById('btnCopiarMsg');
     const btnCopiarTiktok = document.getElementById('btnCopiarTiktok');
+    const btnCopiarLinkModal = document.getElementById('btnCopiarLinkModal');
     const btnWppMsg = document.getElementById('btnWppMsg');
     const modalBtnComprar = document.getElementById('modalBtnComprar');
     let mensagemAtual = '';
     let mensagemTiktokAtual = '';
+    let linkDiretoModalAtual = 'https://jonasskynet-eng.github.io/achadinhos-ml/';
 
     function limparVideoModal() {
       const vid = modalMidiaBox.querySelector('video');
@@ -1799,9 +1816,11 @@
 
       mensagemAtual = mensagem;
       mensagemTiktokAtual = mensagemTiktok || obterLegendaTikTokPorNumero(num);
+      linkDiretoModalAtual = obterLinkDiretoProduto(num);
       modalMsgTexto.textContent = mensagem;
       btnCopiarMsg.textContent = '📸 Legenda Insta';
       btnCopiarTiktok.textContent = '🎵 Legenda TikTok';
+      if (btnCopiarLinkModal) btnCopiarLinkModal.textContent = num === '00' ? '🔗 Link Vitrine' : `🔗 Link ?p=${num}`;
       btnWppMsg.href = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
       modalBtnComprar.href = url;
       modalBtnComprar.dataset.num = num;
@@ -1920,6 +1939,19 @@
         setTimeout(() => { btnCopiarTiktok.textContent = '🎵 Legenda TikTok'; }, 2200);
       } catch {
         btnCopiarTiktok.textContent = 'Erro ao copiar';
+      }
+    });
+
+    btnCopiarLinkModal?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(linkDiretoModalAtual);
+        btnCopiarLinkModal.textContent = '✅ Link copiado!';
+        setTimeout(() => {
+          const num = modalBtnComprar.dataset.num || '00';
+          btnCopiarLinkModal.textContent = num === '00' ? '🔗 Link Vitrine' : `🔗 Link ?p=${num}`;
+        }, 2200);
+      } catch {
+        btnCopiarLinkModal.textContent = 'Erro ao copiar';
       }
     });
 
